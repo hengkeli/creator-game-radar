@@ -4,90 +4,79 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Creator Game Radar · Top Games &amp; Gameplay Ideas</title>
-<meta name="description" content="Top games from Steam, Roblox and GameJolt, with gameplay breakdowns and video previews, to spark gameplay ideas for creators." />
+<meta name="description" content="Top games from Steam, Roblox and GameJolt with gameplay ideas for creators. EN/AR." />
 <script src="echarts.min.js"></script>
 <style>
-  :root{
-    --bg:#ffffff; --ink:#1d2433; --muted:#6b7280; --line:#eceef2;
-    --steam:#1b9bf0; --roblox:#22a65b; --gj:#ff5a5f;
-    --accent:#5b5bd6; --soft:#f6f7fb; --chip:#eef0f6; --chipOn:#1d2433;
-    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
-  }
+  :root{--bg:#fff;--ink:#1d2433;--muted:#6b7280;--line:#eceef2;--steam:#1b9bf0;--roblox:#22a65b;--gj:#ff5a5f;--accent:#5b5bd6;--soft:#f6f7fb;--chip:#eef0f6;--chipOn:#1d2433;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  html[lang="ar"] body{font-family:"Noto Naskh Arabic","Geeza Pro","Noto Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.8}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
-  header.hero{padding:8px 0 18px}
+  header.hero{padding:8px 0 18px;position:relative}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
   .kicker{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:600;text-transform:uppercase}
   h1{font-size:32px;margin:8px 0 6px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
   h1 .em{color:var(--accent)}
   .sub{color:var(--muted);font-size:15px;max-width:780px}
   .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .pill{font-size:12.5px;background:var(--soft);border:1px solid var(--line);color:var(--muted);
-    padding:5px 11px;border-radius:999px;font-weight:600}
+  .pill{font-size:12.5px;background:var(--soft);border:1px solid var(--line);color:var(--muted);padding:5px 11px;border-radius:999px;font-weight:600}
   .pill b{color:var(--ink)}
-
+  .langsw{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+  .langsw button{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:.05em;padding:5px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+  .langsw button.on{background:var(--chipOn);color:#fff}
   .section-title{font-size:20px;font-weight:800;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
   .section-title .bar{width:6px;height:22px;border-radius:3px;background:var(--accent)}
   .section-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
-
-  .filters{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
-    border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:22px 0 8px;box-shadow:var(--shadow)}
+  .filters{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:22px 0 8px;box-shadow:var(--shadow)}
+  html[lang="ar"] .filters{background:rgba(255,255,255,.96)}
   .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .flabel{font-size:12px;color:var(--muted);font-weight:700;margin-right:4px;min-width:62px}
-  .chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip);border:1px solid transparent;
-    padding:6px 12px;border-radius:999px;cursor:pointer;transition:.15s;user-select:none}
-  .chip:hover{color:var(--ink)}
-  .chip.on{background:var(--chipOn);color:#fff;border-color:var(--chipOn)}
+  .flabel{font-size:12px;color:var(--muted);font-weight:700;margin-right:4px;min-width:70px}
+  .chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip);border:1px solid transparent;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{color:var(--ink)} .chip.on{background:var(--chipOn);color:#fff;border-color:var(--chipOn)}
   .chip.steam.on{background:var(--steam)} .chip.roblox.on{background:var(--roblox)} .chip.gj.on{background:var(--gj)}
   .count{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:600}
-
+  html[dir="rtl"] .flabel{margin-right:0;margin-left:4px}
+  html[dir="rtl"] .count{margin-left:0;margin-right:auto}
   .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
   .bento .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
   .bento .card.span2{grid-column:span 2}
   .bento .card h3{margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.35}
   .bento .card p{margin:0;font-size:13.5px;color:#3b4252}
-  .tag-inline{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:#eef0fb;
-    border-radius:6px;padding:2px 7px;margin-bottom:8px}
+  html[lang="ar"] .bento .card p{font-size:14px}
+  .tag-inline{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:#eef0fb;border-radius:6px;padding:2px 7px;margin-bottom:8px}
   .chart-box{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:16px 0}
   .chart-box h2{font-size:16px;margin:0 0 4px;font-weight:700}
   .chart-box .note{font-size:12.5px;color:var(--muted);margin:0 0 6px}
   #echart{width:100%;height:330px}
-
   .plat-head{display:flex;align-items:center;gap:12px;margin:30px 0 12px;flex-wrap:wrap}
   .plat-dot{width:12px;height:12px;border-radius:50%}
   .plat-head h2{font-size:19px;margin:0;font-weight:800}
   .plat-head .desc{color:var(--muted);font-size:13px}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-
   .game{display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
   .preview{position:relative;flex:0 0 42%;min-height:230px;background:#0f1115;overflow:hidden}
   .preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
   .preview .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .preview .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:6px;padding:16px;text-align:center;color:#fff;font-weight:800;font-size:15px;line-height:1.3;
-    background:linear-gradient(135deg,#2b3350,#5b5bd6)}
+  .preview .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;color:#fff;font-weight:800;font-size:15px;line-height:1.3;background:linear-gradient(135deg,#2b3350,#5b5bd6)}
   .preview .ph small{font-weight:600;font-size:12px;opacity:.85}
   .preview.playable{cursor:pointer}
-  .preview .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:2;
-    border-radius:50%;background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.9);transition:.15s}
-  .preview .play::after{content:"";position:absolute;left:22px;top:16px;border-style:solid;
-    border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+  .preview .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:2;border-radius:50%;background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.9);transition:.15s}
+  .preview .play::after{content:"";position:absolute;left:22px;top:16px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
   .preview.playable:hover .play{background:#ff0033;border-color:#fff;transform:scale(1.08)}
-  .preview .rank{position:absolute;top:8px;left:8px;z-index:4;background:rgba(17,20,28,.84);color:#fff;
-    font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px}
-  .preview .plat-badge{position:absolute;top:8px;right:8px;z-index:4;color:#fff;font-size:11.5px;font-weight:700;
-    padding:3px 9px;border-radius:8px}
-  .preview .yt-link{position:absolute;right:8px;bottom:8px;z-index:4;background:rgba(17,20,28,.85);color:#fff;
-    font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px}
+  .preview .rank{position:absolute;top:8px;left:8px;z-index:4;background:rgba(17,20,28,.84);color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px}
+  .preview .plat-badge{position:absolute;top:8px;right:8px;z-index:4;color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px}
+  .preview .yt-link{position:absolute;right:8px;bottom:8px;z-index:4;background:rgba(17,20,28,.85);color:#fff;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px}
   .preview .yt-link:hover{background:#ff0033}
+  html[dir="rtl"] .preview .rank{left:auto;right:8px}
+  html[dir="rtl"] .preview .plat-badge{right:auto;left:8px}
+  html[dir="rtl"] .preview .yt-link{right:auto;left:8px}
+  html[dir="rtl"] .preview .play::after{transform:scaleX(-1)}
   .body{flex:1;padding:14px 16px;display:flex;flex-direction:column;min-width:0}
   .gtitle{font-size:16px;font-weight:800;margin:0;line-height:1.3}
+  .gorig{font-size:11.5px;color:var(--muted);font-weight:600;margin:2px 0 0}
   .gtags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-  .gtag{font-size:11.5px;font-weight:600;color:#52607a;background:var(--soft);border:1px solid var(--line);
-    padding:2px 8px;border-radius:6px;cursor:pointer}
+  .gtag{font-size:11.5px;font-weight:600;color:#52607a;background:var(--soft);border:1px solid var(--line);padding:2px 8px;border-radius:6px;cursor:pointer}
   .gtag:hover{border-color:var(--accent);color:var(--accent)}
   .gdesc{font-size:13.5px;color:#3b4252;margin:0 0 8px}
   .gidea{font-size:13px;color:#4a3fa8;background:#f1f0fc;border-radius:8px;padding:7px 10px;margin:0 0 10px;flex:1}
@@ -95,71 +84,41 @@
   .glinks{display:flex;gap:14px;font-size:12.5px;font-weight:600;flex-wrap:wrap}
   .glinks a{color:var(--accent);border-bottom:1px solid transparent}
   .glinks a:hover{border-color:var(--accent)}
-
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
   footer p{margin:4px 0}
-  @media(max-width:860px){
-    h1{font-size:26px}
-    .bento{grid-template-columns:repeat(2,1fr)} .bento .card.span2{grid-column:span 2}
-    .grid{grid-template-columns:1fr}
-    .game{flex-direction:column} .preview{flex:none;height:210px;min-height:210px}
-  }
-  @media(max-width:520px){ .bento{grid-template-columns:1fr} .bento .card.span2{grid-column:span 1} }
+  @media(max-width:860px){h1{font-size:26px}.bento{grid-template-columns:repeat(2,1fr)}.bento .card.span2{grid-column:span 2}.grid{grid-template-columns:1fr}.game{flex-direction:column}.preview{flex:none;height:210px;min-height:210px}}
+  @media(max-width:520px){.bento{grid-template-columns:1fr}.bento .card.span2{grid-column:span 1}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <header class="hero">
-    <div class="kicker">Creator Game Radar · November 2026</div>
-    <h1>Creator <span class="em">Game Radar</span> · What's topping the charts</h1>
-    <p class="sub">The current top games on <b>Steam Top Sellers</b>, <b>Roblox Top Playing Now</b> and <b>GameJolt Hot</b>, each with a plain-language gameplay breakdown, a design idea worth borrowing, and a video preview. Use it to find fresh gameplay ideas for your next map or experience.</p>
+    <div class="hero-top">
+      <div class="kicker" id="kicker">CREATOR GAME RADAR · DEC 8, 2026</div>
+      <div class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">AR</button></div>
+    </div>
+    <h1><span id="h1a">Creator </span><span class="em" id="h1em">Game Radar</span><span id="h1b"> · What's topping the charts</span></h1>
+    <p class="sub" id="sub"></p>
     <div class="meta-row">
-      <span class="pill">Sources <b>Steam / Roblox / GameJolt</b></span>
-      <span class="pill">Games <b id="pill-games">30</b></span>
-      <span class="pill">Gameplay tags <b id="pill-tags">0</b></span>
+      <span class="pill"><span id="lb-src">Sources</span> <b>Steam / Roblox / GameJolt</b></span>
+      <span class="pill"><span id="lb-games">Games</span> <b id="pill-games">30</b></span>
+      <span class="pill"><span id="lb-tags">Gameplay tags</span> <b id="pill-tags">0</b></span>
     </div>
   </header>
 
-  <div class="section-title"><span class="bar"></span>Cross-platform gameplay trends</div>
-  <p class="section-sub">Five patterns that show up across the three charts. The facts come from the game pages and press coverage; the takeaways are our reading.</p>
-  <div class="bento">
-    <div class="card span2">
-      <span class="tag-inline">Strongest pattern</span>
-      <h3>"Steal it, earn from it" still rules Roblox - with a new twist</h3>
-      <p>Steal An Egg stays number one at roughly 527K concurrent. Newcomer Throw Food For Animals (about 187K, straight in at four) swaps stealing for <strong>throw food to attract animals, pen them for income, train Throw Power, unlock farther zones</strong>. The shared core: collect, place for passive income, upgrade to open the next gate. The theme is freely swappable.</p>
-    </div>
-    <div class="card">
-      <span class="tag-inline">Physics sandbox</span>
-      <h3>Ragdoll physics finds a new audience</h3>
-      <p>Hyper Realistic Ragdoll (about 77K) is a new top-ten entry built around exaggerated, almost-realistic body motion that spreads through short clips and memes. A low-effort physics toy plus an imitation meme is a repeatable viral pattern.</p>
-    </div>
-    <div class="card span2">
-      <span class="tag-inline">Subtraction design</span>
-      <h3>Realistic tactical FPS: less HUD, more immersion</h3>
-      <p>Bodycam entered Steam's top sellers at number three. No crosshair, HUD or ammo counter: players read the fight through spatial audio and callouts. The lesson for map design: make information gathering the gameplay, not just another overlay.</p>
-    </div>
-    <div class="card">
-      <span class="tag-inline">Hero competition</span>
-      <h3>Hero abilities plus team play stay on top</h3>
-      <p>Counter-Strike 2 leads, Marvel Rivals is second and Apex Legends is seventh. Three competitive shooters on one chart show the staying power of distinct roles and teamwork.</p>
-    </div>
-    <div class="card">
-      <span class="tag-inline">Low-pressure social</span>
-      <h3>Cozy collecting and freeform RP remain huge</h3>
-      <p>Disney Dreamlight Valley joins the chart while Brookhaven RP and Adopt Me! sit second and third on Roblox. Open sandboxes, character collecting and UGC decorating anchor the most stable casual audience.</p>
-    </div>
-  </div>
+  <div class="section-title"><span class="bar"></span><span id="trend-title">Cross-platform gameplay trends</span></div>
+  <p class="section-sub" id="trend-sub"></p>
+  <div class="bento" id="trends"></div>
 
   <div class="chart-box">
-    <h2>Roblox: most-played experiences right now</h2>
-    <p class="note">Concurrent players, from the official Roblox Top Playing Now chart captured November 20, 2026.</p>
+    <h2 id="chart-title">Roblox: most-played experiences right now</h2>
+    <p class="note" id="chart-note"></p>
     <div id="echart"></div>
   </div>
 
   <div class="filters">
     <div class="frow">
-      <span class="flabel">Platform</span>
+      <span class="flabel" id="lb-plat">Platform</span>
       <span class="chip on" data-f="platform" data-v="all">All</span>
       <span class="chip steam" data-f="platform" data-v="steam">Steam</span>
       <span class="chip roblox" data-f="platform" data-v="roblox">Roblox</span>
@@ -167,223 +126,158 @@
       <span class="count" id="count">30 games</span>
     </div>
     <div class="frow" id="tagrow" style="margin-top:8px">
-      <span class="flabel">Gameplay</span>
-      <span class="chip on" data-f="tag" data-v="all">All</span>
+      <span class="flabel" id="lb-gameplay">Gameplay</span>
     </div>
   </div>
 
   <div id="lists"></div>
 
   <footer>
-    <p><b>Data:</b> Steam Top Sellers (Global), Roblox Top Playing Now and GameJolt Hot were captured on November 20, 2026 from each platform's public chart. Charts change daily.</p>
-    <p><b>Content:</b> Descriptions are summarised from official game pages and press coverage. "Idea" lines are our own interpretation, not official statements. Videos are official trailers or community gameplay on YouTube and may be region-restricted. This is an unofficial inspiration tool, not an official ranking.</p>
+    <p id="footer1"></p>
+    <p id="footer2"></p>
   </footer>
 </div>
-
 <script>
-const VIDEOS = {"steam1": "6J2tgFTVcNU", "steam2": "uqPt0kS4b54", "steam3": "zpmYTxQXRDM", "steam4": "-cSFPIwMEq4", "steam5": "MOclJJ7IpSY", "steam6": "yLFRQaQT0qM", "steam7": "UMJb_mkqynU", "steam8": "vZV1pQP09p8", "steam9": "Q56cRDseTGQ", "steam10": "vnP1yFI66_c", "rb1": "GVTeMVqFJzI", "rb2": "6yDbYlgn2SA", "rb3": "ZrVwFcllsfA", "rb4": "mLIoQxy2TP4", "rb5": "W8QWG2MCZOc", "rb6": "i6gUV4LwzVE", "rb7": "OO3EnUZtLBE", "rb8": "h-tbGuHFaqE", "rb9": "eD3KmiGFyFA", "rb10": "FzWr0lAesXc", "gj1": "_CTou6eEGG8", "gj2": "sDkC4hTYNTw", "gj3": "DRShkD6cIOk", "gj4": "2y4WrTFs2kE", "gj5": "r6n-CfUhdlY", "gj7": "uDQSQ-029Jc", "gj8": "JtKr2je5gec", "gj9": "QfJSRGAvSyc", "gj10": "VbFZFto8Naw"};
-
+const VIDEOS = {"steam1": "-V_r-jXHslc", "steam2": "6J2tgFTVcNU", "steam3": "M1pK-GEB34I", "steam4": "-cSFPIwMEq4", "steam5": "UMJb_mkqynU", "steam6": "TokEBTDxO5U", "steam7": "u_dgDRXLfcs", "steam8": "bS2VDKLghLU", "steam9": "-dCEr1a3qz4", "steam10": "wB5Xt_2Rh9M", "rb1": "GVTeMVqFJzI", "rb2": "ZrVwFcllsfA", "rb3": "7m9DYcvw5jc", "rb4": "W8QWG2MCZOc", "rb5": "6yDbYlgn2SA", "rb6": "cHES4wLAkGc", "rb7": "gpi9kx-iVwY", "rb8": "i6gUV4LwzVE", "rb9": "-5tXW-nCS_4", "rb10": "h-tbGuHFaqE", "gj1": "_CTou6eEGG8", "gj2": "sDkC4hTYNTw", "gj3": "DRShkD6cIOk", "gj4": "2y4WrTFs2kE", "gj5": "r6n-CfUhdlY", "gj7": "uDQSQ-029Jc", "gj8": "JtKr2je5gec", "gj9": "QfJSRGAvSyc", "gj10": "VbFZFto8Naw"};
 const GAMES = [
-  // ===== STEAM - Top Sellers (Global) =====
-  {p:"steam",r:1,name:"Counter-Strike 2",tags:["Shooter","Competitive"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Counter-Strike 2 gameplay",
-   desc:"Valve's tactical 5v5 shooter, back at number one this week. Rounds are short, there is no respawn within a round, and a per-round economy decides what each player can buy. Skins and a mature esports scene keep it at the top.",
-   idea:"Simple rules plus a round economy create tension without complex content."},
-  {p:"steam",r:2,name:"Marvel Rivals",tags:["Shooter","Competitive"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Marvel Rivals gameplay",
-   desc:"NetEase's free 6v6 superhero shooter. Each Marvel hero has a distinct kit (Iron Man flies, Spider-Man swings, Hulk smashes) and much of the map can be destroyed. It entered the top sellers this week.",
-   idea:"A strong IP with distinct hero roles is a reliable formula; destructible cover adds a tactical layer."},
-  {p:"steam",r:3,name:"Bodycam",tags:["Shooter","Competitive"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Bodycam game gameplay",
-   desc:"Reissad Studio's realistic tactical FPS in Unreal Engine 5, played from a body-camera view. There is no crosshair, HUD or ammo counter: you read the fight through spatial audio and teammate callouts. Modes include 2v2 Wingman, 5v5 bomb and co-op zombies.",
-   idea:"Removing the HUD makes information itself the gameplay. A useful idea for any tactical map."},
-  {p:"steam",r:4,name:"Dota 2",tags:["Competitive"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Dota 2 gameplay trailer",
-   desc:"Valve's free-to-play MOBA. Two teams of five each pick a hero with a unique kit and fight to destroy the enemy base. Deep hero mechanics and the annual The International championship keep a large player base.",
-   idea:"Distinct hero roles make every match different from a small rule set."},
-  {p:"steam",r:5,name:"EA SPORTS FC 27",tags:["Competitive","Simulation"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"EA SPORTS FC 27 gameplay",
-   desc:"EA's annual football release with real clubs and leagues, plus Career and Ultimate Team card modes. New to the chart this week.",
-   idea:"An annual sports cycle with licensed teams and a card economy is a durable live-service model."},
-  {p:"steam",r:6,name:"Call of Duty: Modern Warfare 4",tags:["Shooter","Competitive"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Call of Duty Modern Warfare 4 gameplay",
-   desc:"Infinity Ward's annual shooter, released October 23, 2026. The campaign follows a North Korean invasion of the Korean Peninsula; multiplayer ships with 12 new 6v6 maps plus large vehicle maps, and DMZ is an extraction mode where squads loot, fight and escape. It slipped to sixth this week.",
-   idea:"Three modes (story, 6v6, extraction) built on one shared combat feel."},
-  {p:"steam",r:7,name:"Apex Legends",tags:["Shooter","Competitive"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Apex Legends gameplay",
-   desc:"Respawn's free battle royale. Players pick a \"Legend\" with a unique ability and fight in three-player squads; a ping system lets teammates communicate without voice chat. New to the chart this week.",
-   idea:"The ping system is a strong pattern for teamwork maps where players may not share a language."},
-  {p:"steam",r:8,name:"AION 2",tags:["Open World","Competitive"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"AION 2 gameplay",
-   desc:"NC's free-to-play MMORPG, launched globally on Steam on October 5, 2026. Flight is central to both travel and combat, in a world NC says is 36 times larger than the original AION. It offers eight classes, dungeons, raids and PvP from arenas to cross-server realm battles.",
-   idea:"Flight turns height into a tactical resource, worth considering for any open-area PvP layout."},
-  {p:"steam",r:9,name:"FINAL FANTASY VII REBIRTH",tags:["Action RPG","Open World"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Final Fantasy VII Rebirth gameplay",
-   desc:"Square Enix's second entry in the FF7 remake trilogy. It opens up into wide regions with summons and branching storylines, and entered the top sellers this week.",
-   idea:"A remake of a classic paired with open zones; the balance of story beats and combat is the draw."},
-  {p:"steam",r:10,name:"Disney Dreamlight Valley",tags:["Simulation","Social / RP"],
-   src:"https://store.steampowered.com/charts/topselling/global",yt:"Disney Dreamlight Valley gameplay",
-   desc:"Gameloft's Disney life sim: rebuild a valley, unlock classic characters, farm, fish and decorate. New to the chart this week.",
-   idea:"A cosy IP with character collection carries a large, low-pressure audience."},
-
-  // ===== ROBLOX - Top Playing Now =====
-  {p:"roblox",r:1,name:"Steal An Egg",tags:["Steal & Tycoon"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Steal An Egg gameplay",
-   desc:"The most-played experience in this snapshot at about 527K concurrent, and still the only one near half a million. You steal an egg from a pet or another player, bring it home, hatch pets that earn money, then spend on treadmill and base upgrades and train Speed to run further.",
-   idea:"Risk while carrying plus passive income. The thrill is the run back to base."},
-  {p:"roblox",r:2,name:"Brookhaven RP",tags:["Social / RP"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Brookhaven RP gameplay",
-   desc:"Up to second this week at about 244K concurrent. Free roleplay: buy a house, drive and act out stories with no win condition.",
-   idea:"An open-ended sandbox with UGC storytelling leaves room for players to write their own fun."},
-  {p:"roblox",r:3,name:"Adopt Me!",tags:["Social / RP","Pet Care"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Adopt Me gameplay",
-   desc:"About 237K concurrent. Adopt and raise pets, trade with other players and build a home.",
-   idea:"Collecting and trading give a social, long-term reason to come back."},
-  {p:"roblox",r:4,name:"Throw Food For Animals",tags:["Steal & Tycoon"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Throw Food For Animals gameplay",
-   desc:"New at number four this week, about 187K concurrent. Throw food as far as you can to attract animals, place them in your pen to earn money, train Throw Power on the pull-up bar, and push through 19 areas with 164 animals. Launched in September 2026 by Goofy Chupacabra.",
-   idea:"It swaps the tycoon's pay-to-upgrade for train-to-unlock-distance. A light reskin makes a familiar loop feel new."},
-  {p:"roblox",r:5,name:"Blox Fruits",tags:["Action RPG"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Blox Fruits gameplay",
-   desc:"About 176K concurrent. Train as a swordsman or a fruit user and sail between seas.",
-   idea:"A class-style choice combined with a map of progressive seas."},
-  {p:"roblox",r:6,name:"99 Nights in the Forest",tags:["Survival Horror"],
-   src:"https://www.roblox.com/charts",yt:"Roblox 99 Nights in the Forest gameplay",
-   desc:"About 118K concurrent. Build a camp with friends and last 99 nights while something watches from the dark.",
-   idea:"A clear countdown goal gives co-op survival built-in structure."},
-  {p:"roblox",r:7,name:"Murder Mystery 2",tags:["Social / RP","Competitive"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Murder Mystery 2 gameplay",
-   desc:"About 95K concurrent. Every round has Innocents, one Sheriff and one Murderer sharing the same map. Live since 2014.",
-   idea:"Three roles and minimal rules: easy to learn, endlessly replayable."},
-  {p:"roblox",r:8,name:"RIVALS",tags:["Shooter","Competitive"],
-   src:"https://www.roblox.com/charts",yt:"Roblox RIVALS gameplay",
-   desc:"About 93K concurrent. First-to-five duels, from 1v1 up to 5v5.",
-   idea:"Short rounds with a simple win condition keep queueing painless."},
-  {p:"roblox",r:9,name:"Hyper Realistic Ragdoll",tags:["Physics Sandbox"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Hyper Realistic Ragdoll gameplay",
-   desc:"New at number nine this week, about 77K concurrent. A ragdoll physics sandbox built around exaggerated, almost-realistic body motion, spreading through short clips and memes.",
-   idea:"A low-effort physics toy tied to a strong imitation meme is a repeatable viral pattern."},
-  {p:"roblox",r:10,name:"Jujutsu Shenanigans",tags:["Fighting"],
-   src:"https://www.roblox.com/charts",yt:"Roblox Jujutsu Shenanigans gameplay",
-   desc:"About 73K concurrent. A combo- and skill-based battlegrounds game on an anime cursed-energy theme.",
-   idea:"Distinct move sets give skilled players room to show off."},
-
-  // ===== GAMEJOLT - Hot =====
-  {p:"gj",r:1,name:"Thank You Bus Driver",tags:["Simulation"],
-   src:"https://gamejolt.com/games/thank-you-bus-driver/1105155",yt:"Thank You Bus Driver Double Fine gameplay",
-   desc:"Double Fine's chaotic bus-driving game ($4.99). You are the town's bus driver trying to get through the day with minimal rulebreaking and maximum gratitude. The depot's rules change every day, rulebreaking passengers can be slapped or thrown off, and getting to the next stop might mean a shortcut through a cornfield.",
-   idea:"Daily-changing rules make a simple driving loop feel new every shift."},
-  {p:"gj",r:2,name:"Super Yooka-Laylee Kart",tags:["Racing"],
-   src:"https://gamejolt.com/games/Super-Yooka-Laylee-Kart/1101471",yt:"Super Yooka-Laylee Kart gameplay",
-   desc:"Playtonic's kart racer, in the wishlist and beta-playtest stage. Getting hit builds a Rage meter, and unleashing it triggers revenge abilities that can flip a race. It includes a solo campaign, online racing and custom race setups.",
-   idea:"Comeback mechanics turn frustration into a payoff."},
-  {p:"gj",r:3,name:"Floor Plan: Slap Out Of It!",tags:["Puzzle","Sandbox"],
-   src:"https://gamejolt.com/games/floorplanslapoutofit/1094592",yt:"Floor Plan Slap Out Of It gameplay",
-   desc:"A \"slap-and-solve\" adventure that combines slapstick humour with puzzles in a big sandbox of secrets. It reimagines the VR Floor Plan series for PC with new puzzles and mechanics.",
-   idea:"Comedy and physical interaction can carry puzzle design."},
-  {p:"gj",r:4,name:"StormStriker",tags:["Shooter","Competitive"],
-   src:"https://gamejolt.com/games/StormStrikerGG/1094300",yt:"StormStriker game play trailer",
-   desc:"A free-to-play, hyperactive 5v5 third-person hero shooter with colourful characters and an emphasis on teamplay. Players pick a hero that fits their playstyle.",
-   idea:"Hero choice plus 5v5 teamplay is a familiar format. Distinct characters are what set it apart."},
-  {p:"gj",r:5,name:"Optimum Link",tags:["Sandbox"],
-   src:"https://gamejolt.com/games/optimumlink/203896",yt:"Optimum Link game",
-   desc:"A \"sandbox of surrealism\" by Protoria Studios. Explore open levels with randomly generated elements, spawn items and characters into a physical sandbox, and create chaos with telekinesis, laser guns and spray paint. The latest version is free on Steam.",
-   idea:"Physical tools plus random levels make for emergent play."},
-  {p:"gj",r:6,name:"Stairway to Nowhere",tags:["Platformer"],
-   src:"https://gamejolt.com/games/stn/80453",yt:"Stairway to Nowhere game gameplay",
-   desc:"A physics-based arcade game: climb as high as you can without being swallowed by the continually rising lava. The game gets harder the higher you go, and you can dash downward as a risk trade-off. An older, small download release.",
-   idea:"A rising hazard is one of the simplest ways to create constant pressure."},
-  {p:"gj",r:7,name:"SuperWEIRD: Idle Automation",tags:["Automation","Simulation"],
-   src:"https://gamejolt.com/games/SuperWEIRD/1019550",yt:"SuperWEIRD Idle Automation gameplay",
-   desc:"A short alpha of a larger game coming to Steam. You automate an army of lemming-like bots to clean the world of \"Goofy Goo\", build bases, fight off monsters and collect treasure, with local co-op for two players. The full game becomes an automation roguelite.",
-   idea:"Idle production chains with a light threat layer."},
-  {p:"gj",r:8,name:"SKYFEAR",tags:["Shooter","Competitive"],
-   src:"https://gamejolt.com/games/Skyfear/1061300",yt:"SKYFEAR game",
-   desc:"A prehistoric dragon aerial arena shooter by Protoria Studios. Breathe fire, launch firebolts, dodge and roll through the air, and unleash special attacks. Offline play against adjustable CPUs earns the same progression as multiplayer, and there is a server browser and LAN support.",
-   idea:"Offline progression parity lowers the barrier for players with slow connections."},
-  {p:"gj",r:9,name:"XANNIBAN",tags:["Shooter","Survival Horror"],
-   src:"https://gamejolt.com/games/xanniban/745016",yt:"XANNIBAN game gameplay",
-   desc:"A point-and-click-driven action-horror shooter that blends strategic planning with quick reflexes. You play the Trespasser in a rogue corporation's underground facility, luring, countering and trapping adaptive machines, using tools such as a flare gun and a caliper. A free two-level demo is available.",
-   idea:"Trap-and-contain enemies encourage planning over pure aim."},
-  {p:"gj",r:10,name:"Hamachi the Psychotic Killer",tags:["Platformer"],
-   src:"https://gamejolt.com/games/hamachithepsychotickiller/334593",yt:"Hamachi game",
-   desc:"A platformer where you play the bad guy: a piece of tofu possessed by a demon queen. You can kill, spare or ignore every civilian, with three routes (Pacifist, Neutral, Genocide) and different endings across eight pixel-art worlds. Defeated or pacified bosses can join your side. Contains cartoon violence.",
-   idea:"Moral-choice routes give a small platformer replay value."},
+{p:"steam",r:1,name:"Warhammer 40,000: Darktide",nameAr:"Warhammer 40,000: Darktide",tags:["射击", "合作"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Warhammer 40k Darktide gameplay",desc:"Fatshark's 4-player co-op horde shooter in the Warhammer 40K universe. Mix melee and gunplay, pick a class and work as a team against endless waves. It takes the top spot this week.",descAr:"لعبة إطلاق نار تعاونية من Fatshark في عالم Warhammer 40K. تمزج بين القتال اليدوي والأسلحة النارية، مع اختيار فئة والعمل الجماعي ضد موجات لا تنتهي. احتلت المركز الأول هذا الأسبوع.",idea:"Class-based co-op with clear roles turns a crowded battlefield into readable teamwork.",ideaAr:"العمل الجماعي القائم على الفئات ذات الأدوار الواضحة يحول ساحة المعركة المزدحمة إلى تعاون مفهوم."},
+{p:"steam",r:2,name:"Counter-Strike 2",nameAr:"Counter-Strike 2",tags:["射击", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Counter-Strike 2 gameplay",desc:"Valve's tactical 5v5 shooter. Short rounds, no respawn within a round, and a per-round economy decide what each player can buy. Skins and a mature esports scene keep it near the top.",descAr:"لعبة Valve التكتيكية 5 ضد 5. جولات قصيرة، لا إحياء داخل الجولة، واقتصاد كل جولة يحدد ما يمكن لكل لاعب شراؤه. الأسلحة التجميلية ومشهد إسبورتي ناضج يبقيانها في المقدمة.",idea:"A round economy creates tension without complex content.",ideaAr:"اقتصاد الجولات يخلق توتراً دون محتوى معقد."},
+{p:"steam",r:3,name:"ROB RUN",nameAr:"ROB RUN",tags:["沙盒", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"ROB RUN game gameplay",desc:"Kefir's free online crime sandbox: up to 5,000 players share a city as civilian, robber or police. Rob a store or bank, launder the loot and drive out of town. Progress resets every 7 days. Peaked at roughly 540,000 concurrent players.",descAr:"لعبة Kefir المجانية للجريمة عبر الإنترنت: حتى 5000 لاعب في مدينة واحدة كمدني أو لص أو شرطي. اسرق المتجر أو البنك، وغسل المسروقات، وقُد بسيارتك للخروج من المدينة. يُعاد ضبط التقدم كل 7 أيام. بلغت ذروتها حوالي 540 ألف لاعب متزامن.",idea:"A 7-day wipe compresses the whole progression arc into a short, high-pressure sprint.",ideaAr:"إعادة الضبط كل 7 أيام تضغط كامل منحنى التطور في سباق قصير وعالي الضغط."},
+{p:"steam",r:4,name:"Dota 2",nameAr:"Dota 2",tags:["竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Dota 2 gameplay trailer",desc:"Valve's free-to-play MOBA. Two teams of five pick heroes with unique kits and fight to destroy the enemy base. Deep mechanics and The International keep a large player base.",descAr:"لعبة Valve المجانية من نوع MOBA. فريقان من خمسة يختارون أبطالاً بمجموعات فريدة ويتقاتلون لتدمير قاعدة الخصم. الآليات العميقة وبطولة The International تحافظ على قاعدة لاعبين كبيرة.",idea:"Distinct hero roles make matches different from a small rule set.",ideaAr:"أدوار الأبطال المتمايزة تجعل كل مباراة مختلفة انطلاقاً من قواعد بسيطة."},
+{p:"steam",r:5,name:"Apex Legends",nameAr:"Apex Legends",tags:["射击", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Apex Legends gameplay",desc:"Respawn's free battle royale. Pick a Legend with a unique ability and fight in three-player squads. A ping system lets teammates communicate without voice chat.",descAr:"لعبة Respawn المجانية من نوع Battle Royale. اختر بطلاً بقدرة فريدة وقاتل في فرق من ثلاثة. نظام الإشارة يسمح للاعبين بالتواصل دون المحادثة الصوتية.",idea:"The ping system supports teamwork when players don't share a language.",ideaAr:"نظام الإشارة يدعم العمل الجماعي عندما لا يتشارك اللاعبون لغة واحدة."},
+{p:"steam",r:6,name:"Warhammer 40,000: Dawn of War IV",nameAr:"Warhammer 40,000: Dawn of War IV",tags:["策略", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Warhammer 40k Dawn of War 4 gameplay",desc:"The fourth entry in Relic's real-time strategy series set in Warhammer 40K. Build a base, command squads and fight across a war-torn galaxy. New to the top sellers this week.",descAr:"الجزء الرابع من سلسلة استراتيجية الوقت الحقيقي من Relic في عالم Warhammer 40K. ابنِ قاعدة، وقم بقيادة الفرق، وقاتل عبر مجرة مزقة. دخلت قائمة الأكثر مبيعاً هذا الأسبوع.",idea:"RTS squad control trades mechanical aim for planning and positioning.",ideaAr:"التحكم بالفرق في استراتيجية الوقت الحقيقي يستبدل دقة التصويب بالتخطيط والتموضع."},
+{p:"steam",r:7,name:"PUBG: BATTLEGROUNDS",nameAr:"PUBG: BATTLEGROUNDS",tags:["射击", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"PUBG Battlegrounds gameplay",desc:"The battle royale that popularised the genre. Up to 100 players drop onto a large map, scavenge weapons and gear, and fight inside a shrinking safe zone until one squad remains.",descAr:"لعبة Battle Royale التي نشّرت هذا النوع. يهبط حتى 100 لاعب في خريطة كبيرة، يجمعون الأسلحة والمعدات، ويقاتلون داخل منطقة آمنة تتقلص حتى يبقى فريق واحد.",idea:"Loot-then-shrink pacing is a proven structure for large matches.",ideaAr:"إيقاع الجمع ثم التقلص بنية مجربة للمباريات الكبيرة."},
+{p:"steam",r:8,name:"Warhammer 40,000: Darktide - Sisters Novitiate Class",nameAr:"Warhammer 40,000: Darktide - Sisters Novitiate Class",tags:["射击", "合作"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Darktide Sisters Novitiate class gameplay",desc:"A new class expansion for Darktide, the co-op horde shooter. A distinct melee-and-faith playstyle gives the game a fresh reason to return, and helped the base game and this DLC both chart this week.",descAr:"توسعة فئة جديدة للعبة Darktide التعاونية. أسلوب لعب يجمع القتال اليدوي والإيمان يمنح اللعبة سبباً جديداً للعودة، وساعد اللعبة الأساسية وهذه التوسعة على دخول القائمة هذا الأسبوع.",idea:"A single new class can re-energise an older co-op game without a sequel.",ideaAr:"فئة جديدة واحدة يمكنها إحياء لعبة تعاونية قديمة دون جزء جديد."},
+{p:"steam",r:9,name:"Cyberpunk 2077",nameAr:"Cyberpunk 2077",tags:["开放世界", "动作RPG"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Cyberpunk 2077 gameplay",desc:"CD Projekt Red's open-world action RPG in Night City, mixing first-person shooting, hacking and branching quests. It returns to the chart this week.",descAr:"لعبة CD Projekt Red مفتوحة العالم في مدينة Night City، تجمع إطلاق النار من المنظور الأول والقرصنة والمهام المتشعبة. عادت إلى القائمة هذا الأسبوع.",idea:"One dense, distinctive city with clear districts can carry a whole game.",ideaAr:"مدينة واحدة كثيفة ومميزة بأحياء واضحة يمكنها حمل لعبة بأكملها."},
+{p:"steam",r:10,name:"Grand Theft Auto V Enhanced",nameAr:"Grand Theft Auto V Enhanced",tags:["开放世界", "动作RPG"],src:"https://store.steampowered.com/charts/topselling/global",yt:"GTA 5 Enhanced gameplay",desc:"Rockstar's open-world crime game in its enhanced PC edition, with upgraded visuals and loading. Players roam Los Santos, take on missions and build a criminal empire.",descAr:"لعبة Rockstar مفتوحة العالم للجريمة بإصدار محسّن على الكمبيوتر، مع رسوم وتحميل مُحسَّنين. يتجول اللاعبون في Los Santos وينفذون المهام ويبنون إمبراطورية إجرامية.",idea:"A living city plus a long-running online mode keeps a game relevant for years.",ideaAr:"مدينة حية مع نمط أونلاين طويل الأمد يحافظان على أهمية اللعبة لسنوات."},
+{p:"roblox",r:1,name:"Steal An Egg",nameAr:"Steal An Egg",tags:["偷蛋大亨", "模拟"],src:"https://www.roblox.com/charts",yt:"Roblox Steal An Egg gameplay",desc:"The most-played experience at about 585K concurrent. Steal an egg, bring it home, hatch pets that earn money, and spend it on treadmills and base upgrades.",descAr:"التجربة الأكثر لعباً بحوالي 585 ألف متزامن. اسرق بيضة، أحضرها إلى قاعدتك، فقس حيوانات تدر المال، وأنفقه على أجهزة التمرين وتطوير القاعدة.",idea:"Risk while carrying plus passive income: the thrill is the run home.",ideaAr:"المخاطرة أثناء الحمل مع دخل سلبي: الإثارة في الرحلة إلى القاعدة."},
+{p:"roblox",r:2,name:"Adopt Me!",nameAr:"Adopt Me!",tags:["社交RP", "捉宠"],src:"https://www.roblox.com/charts",yt:"Roblox Adopt Me gameplay",desc:"About 520K concurrent this week. Adopt and raise pets, trade with other players and build a home.",descAr:"حوالي 520 ألف متزامن هذا الأسبوع. تبنَّ وربّ الحيوانات الأليفة، وتاجر مع اللاعبين الآخرين، وابنِ منزلاً.",idea:"Collecting and trading create a long-term social reason to return.",ideaAr:"الجمع والمقايضة يخلقان سبباً اجتماعياً طويل الأمد للعودة."},
+{p:"roblox",r:3,name:"Anime Pixel Legends",nameAr:"Anime Pixel Legends",tags:["动作RPG", "竞技"],src:"https://www.roblox.com/charts",yt:"Roblox Anime Pixel Legends gameplay",desc:"New at number three, about 365K concurrent. Summon anime-style pixel heroes (70+), awaken them into stronger forms, form a guild, fight raid bosses and earn rewards while offline. Launched in late November 2026.",descAr:"جديدة في المركز الثالث بحوالي 365 ألف متزامن. استدعِ أبطالاً بكسلспособ أنمي (أكثر من 70)، أيقظهم بأشكال أقوى، كوّن نقابة، وقاتل زعماء الغارات، واحصل على مكافآت أثناء عدم الاتصال. أُطلقت أواخر نوفمبر 2026.",idea:"Summon-collect-awaken plus guild raids is a proven mobile-style progression loop on Roblox.",ideaAr:"الاستدعاء والجمع والإيقاظ مع غارات النقابة حلقة تطوير مجربة بنمط الهاتف على Roblox."},
+{p:"roblox",r:4,name:"Blox Fruits",nameAr:"Blox Fruits",tags:["动作RPG"],src:"https://www.roblox.com/charts",yt:"Roblox Blox Fruits gameplay",desc:"About 308K concurrent. Train as a swordsman or fruit user and sail between seas to fight stronger enemies.",descAr:"حوالي 308 ألف متزامن. تدرّب كسياف أو مستخدم فواكه وأبحر بين البحار لمقاتلة أعداء أقوى.",idea:"A class-style choice combined with a map of progressive seas.",ideaAr:"اختيار يشبه الفئات مع خريطة بحار تتدرج في الصعوبة."},
+{p:"roblox",r:5,name:"Brookhaven RP",nameAr:"Brookhaven RP",tags:["社交RP"],src:"https://www.roblox.com/charts",yt:"Roblox Brookhaven RP gameplay",desc:"About 210K concurrent. Free roleplay: buy a house, drive a car and act out stories with no win condition.",descAr:"حوالي 210 ألف متزامن. تقمص أدوار حر: اشترِ منزلاً، قد سيارة، ومثّل قصصاً دون شرط فوز.",idea:"An open-ended sandbox with UGC storytelling leaves room for players to write their own fun.",ideaAr:"صندوق رمل مفتوح مع سرد من صنع اللاعبين يترك مجالاً لهم لصنع متعتهم."},
+{p:"roblox",r:6,name:"Pet Simulator 99",nameAr:"Pet Simulator 99",tags:["捉宠", "模拟"],src:"https://www.roblox.com/charts",yt:"Roblox Pet Simulator 99 gameplay",desc:"About 178K concurrent, back in the top ten. Hatch pets, make them stronger and use them to break blocks and earn coins across worlds.",descAr:"حوالي 178 ألف متزامن، عاد إلى العشرة الأوائل. فقس حيوانات أليفة، قوِّها، واستخدمها لكسر الكتل وجمع العملات عبر العوالم.",idea:"Simple repeatable hatching plus visible number growth keeps a long-running game alive.",ideaAr:"فقس بسيط قابل للتكرار مع نمو مرئي في الأرقام يحافظ على حياة لعبة قديمة."},
+{p:"roblox",r:7,name:"Snipe For Animals",nameAr:"Snipe For Animals",tags:["偷蛋大亨", "模拟"],src:"https://www.roblox.com/charts",yt:"Roblox Snipe For Animals gameplay",desc:"New at number seven, about 164K concurrent. Snipe animals from as far as you can, keep them in a pen to earn money, buy better guns and train Range on dummy stands. By Marde Studios, launched November 14, 2026.",descAr:"جديدة في المركز السابع بحوالي 164 ألف متزامن. اصطد الحيوانات من أبعد مسافة، احبسها في حظيرة لتدر المال، اشترِ بنادق أفضل وتدرّب على المدى. من Marde Studios، أُطلقت في 14 نوفمبر 2026.",idea:"Same collect-and-earn core as Throw Food For Animals, reskinned as sniping — a clear proof of the reskin meta.",ideaAr:"نفس نواة الجمع والكسب في Throw Food For Animals بقالب قنص — دليل واضح على ظاهرة تغيير القالب."},
+{p:"roblox",r:8,name:"99 Nights in the Forest",nameAr:"99 Nights in the Forest",tags:["恐怖生存"],src:"https://www.roblox.com/charts",yt:"Roblox 99 Nights in the Forest gameplay",desc:"About 114K concurrent. Build a camp with friends and last 99 nights while something watches from the dark.",descAr:"حوالي 114 ألف متزامن. ابنِ مخيماً مع أصدقائك وعش 99 ليلة بينما شيء ما يراقبك من الظلام.",idea:"A clear countdown goal gives co-op survival built-in structure.",ideaAr:"هدف العد التنازلي الواضح يمنح البقاء التعاوني بنية جاهزة."},
+{p:"roblox",r:9,name:"Anime Crusaders X",nameAr:"Anime Crusaders X",tags:["策略", "竞技"],src:"https://www.roblox.com/charts",yt:"Roblox Anime Crusaders X gameplay",desc:"New at number nine, about 94K concurrent. Anime tower defense: summon and collect units, place them to hold waves, then upgrade traits, stats and relics between runs.",descAr:"جديدة في المركز التاسع بحوالي 94 ألف متزامن. دفاع أبراج بأنمي: استدعِ واجمع الوحدات، ضعها لصد الموجات، ثم طوِّر السمات والإحصائيات بين الجولات.",idea:"Tower defense with deep between-run upgrades gives a simple match a long progression tail.",ideaAr:"الدفاع عن الأبراج مع ترقيات عميقة بين الجولات يمنح مباراة بسيطة ذيلاً طويلاً من التطور."},
+{p:"roblox",r:10,name:"RIVALS",nameAr:"RIVALS",tags:["射击", "竞技"],src:"https://www.roblox.com/charts",yt:"Roblox RIVALS gameplay",desc:"About 84K concurrent. Competitive shooter with first-to-five duels from 1v1 to 5v5.",descAr:"حوالي 84 ألف متزامن. لعبة إطلاق نار تنافسية بمنازلات من 1 ضد 1 إلى 5 ضد 5، والفوز بأول خمسة انتصارات.",idea:"Short rounds with a simple win condition keep queueing painless.",ideaAr:"جولات قصيرة وشرط فوز بسيط يجعلان الانتظار سلساً."},
+{p:"gj",r:1,name:"Thank You Bus Driver",nameAr:"Thank You Bus Driver",tags:["模拟"],src:"https://gamejolt.com/games/thank-you-bus-driver/1105155",yt:"Thank You Bus Driver Double Fine gameplay",desc:"Double Fine's chaotic bus-driving game ($4.99). The depot's rules change every day, rulebreaking passengers can be thrown off, and reaching the next stop may mean a shortcut through a cornfield.",descAr:"لعبة Double Fine الفوضوية لقيادة الحافلة (4.99$). قواعد المستودع تتغير يومياً، ويمكن رمي الركاب المخالفين، والوصول للمحطة التالية قد يعني اختصاراً عبر حقل ذرة.",idea:"Daily-changing rules make a simple driving loop feel new every shift.",ideaAr:"القواعد المتغيرة يومياً تجعل حلقة القيادة البسيطة جديدة كل وردية."},
+{p:"gj",r:2,name:"Super Yooka-Laylee Kart",nameAr:"Super Yooka-Laylee Kart",tags:["竞技"],src:"https://gamejolt.com/games/Super-Yooka-Laylee-Kart/1101471",yt:"Super Yooka-Laylee Kart gameplay",desc:"Playtonic's kart racer in wishlist and playtest stage. Getting hit builds a Rage meter; unleashing it triggers revenge abilities that can flip a race.",descAr:"لعبة سباق الكارت من Playtonic في مرحلة التمنيات والاختبار. التعرض للضرب يبني مقياس الغضب، وإطلاقه يفعّل قدرات انتقام قد تقلب السباق.",idea:"Comeback mechanics turn frustration into a payoff.",ideaAr:"آليات العودة تحول الإحباط إلى مكافأة."},
+{p:"gj",r:3,name:"Floor Plan: Slap Out Of It!",nameAr:"Floor Plan: Slap Out Of It!",tags:["解谜"],src:"https://gamejolt.com/games/floorplanslapoutofit/1094592",yt:"Floor Plan Slap Out Of It gameplay",desc:"A slap-and-solve adventure combining slapstick humour with puzzles in a sandbox of secrets. The VR Floor Plan series reimagined for PC.",descAr:"مغامرة «اصفع وحل» تجمع الكوميديا والأحاجيز في صندوق رمل مليء بالأسرار. سلسلة Floor Plan للواقع الافتراضي مُعاد تخيلها على الكمبيوتر.",idea:"Comedy and physical interaction can carry puzzle design.",ideaAr:"الكوميديا والتفاعل الفيزيائي يمكنهما حمل تصميم الأحاجيز."},
+{p:"gj",r:4,name:"StormStriker",nameAr:"StormStriker",tags:["射击", "竞技"],src:"https://gamejolt.com/games/StormStrikerGG/1094300",yt:"StormStriker game play trailer",desc:"A free-to-play 5v5 third-person hero shooter with colourful characters and an emphasis on teamplay.",descAr:"لعبة إطلاق نار مجانية 5 ضد 5 من المنظور الثالث بشخصيات ملونة وتأكيد على العمل الجماعي.",idea:"Hero choice plus 5v5 teamplay is a familiar format; distinct characters set it apart.",ideaAr:"اختيار الأبطال مع لعب جماعي 5 ضد 5 قالب مألوف؛ الشخصيات المميزة هي ما يميزه."},
+{p:"gj",r:5,name:"Optimum Link",nameAr:"Optimum Link",tags:["模拟"],src:"https://gamejolt.com/games/optimumlink/203896",yt:"Optimum Link game",desc:"A sandbox of surrealism by Protoria Studios: explore random open levels, spawn objects and create chaos with telekinesis, laser guns and spray paint.",descAr:"صندوق رمل سريالي من Protoria Studios: استكشف مستويات عشوائية مفتوحة، أنشئ أشياء، واصنع فوضى بالتحريك الذهني ومسدسات الليزر والطلاء.",idea:"Physical tools plus random levels make for emergent play.",ideaAr:"الأدوات الفيزيائية مع المستويات العشوائية تخلق لعباً ناشئاً."},
+{p:"gj",r:6,name:"Stairway to Nowhere",nameAr:"Stairway to Nowhere",tags:["解谜"],src:"https://gamejolt.com/games/stn/80453",yt:"Stairway to Nowhere game gameplay",desc:"A physics arcade game: climb as high as you can without being swallowed by rising lava. It gets harder the higher you go, and you can dash downward as a risk trade-off.",descAr:"لعبة فيزيائية: اصعد أعلى ما يمكنك دون أن تبتلعك الحمم الصاعدة. تزداد صعوبة كلما ارتفعت، ويمكنك الاندفاع للأسفل كمقايضة مخاطرة.",idea:"A rising hazard is one of the simplest ways to create constant pressure.",ideaAr:"الخطر الصاعد من أبسط طرق خلق ضغط مستمر."},
+{p:"gj",r:7,name:"SuperWEIRD: Idle Automation",nameAr:"SuperWEIRD: Idle Automation",tags:["自动化", "模拟"],src:"https://gamejolt.com/games/SuperWEIRD/1019550",yt:"SuperWEIRD Idle Automation gameplay",desc:"A short alpha of a larger game: automate an army of lemming-like bots to clean the world of Goofy Goo, build bases, fight monsters and collect treasure, with two-player local co-op.",descAr:"نسخة تجريبية قصيرة من لعبة أكبر: أتْمِت جيشاً من الروبوتات لتنظيف العالم من Goofy Goo، وابنِ قواعد، وقاتل الوحوش واجمع الكنوز، مع تعاون محلي للاعبين.",idea:"Idle production chains with a light threat layer.",ideaAr:"سلاسل إنتاج خاملة مع طبقة تهديد خفيفة."},
+{p:"gj",r:8,name:"SKYFEAR",nameAr:"SKYFEAR",tags:["射击", "竞技"],src:"https://gamejolt.com/games/Skyfear/1061300",yt:"SKYFEAR game",desc:"A prehistoric dragon aerial arena shooter by Protoria Studios. Breathe fire, fire bolts, dodge and roll, with offline play earning the same progression as multiplayer.",descAr:"لعبة إطلاق نار جوية بتنانين ما قبل التاريخ من Protoria Studios. انفخ النار وأطلق المقذوفات وتفادَّ، مع تطور متساوٍ في اللعب دون اتصال.",idea:"Offline progression parity lowers the barrier for players with slow connections.",ideaAr:"مساواة التطور دون اتصال تخفض الحاجز أمام اللاعبين ذوي الاتصال البطيء."},
+{p:"gj",r:9,name:"XANNIBAN",nameAr:"XANNIBAN",tags:["射击", "恐怖生存"],src:"https://gamejolt.com/games/xanniban/745016",yt:"XANNIBAN game gameplay",desc:"A first-person action-horror shooter mixing planning and reflexes. Lure, counter and trap adaptive machines in a rogue corporation's facility using tools such as a flare gun and caliper.",descAr:"لعبة إطلاق نار رعب من المنظور الأول تجمع التخطيط وردود الفعل. أغوِ الآلات المتكيفة واصدها واحبسها في منشأة شركة مارقة باستخدام أدوات مثل مسدس الإشارة.",idea:"Trap-and-contain enemies encourage planning over pure aim.",ideaAr:"اصطياد الأعداء واحتواؤهم يشجع التخطيط على حساب الدقة وحدها."},
+{p:"gj",r:10,name:"Hamachi the Psychotic Killer",nameAr:"Hamachi the Psychotic Killer",tags:["动作RPG"],src:"https://gamejolt.com/games/hamachithepsychotickiller/334593",yt:"Hamachi game",desc:"A pixel platformer where you play the villain: a piece of tofu possessed by a demon queen. Kill, spare or ignore civilians across three routes and different endings.",descAr:"لعبة منصات بكسلية تلعب فيها الشرير: قطعة توفو تسكنها ملكة شياطين. اقتل المدنيين أو اتركهم أو تجاهلهم عبر ثلاثة مسارات ونهايات مختلفة.",idea:"Moral-choice routes give a small platformer replay value.",ideaAr:"مسارات الخيار الأخلاقي تمنح لعبة منصات صغيرة قيمة إعادة اللعب."}
 ];
-
-const PLAT = {steam:{name:"Steam",color:"#1b9bf0"},roblox:{name:"Roblox",color:"#22a65b"},gj:{name:"GameJolt",color:"#ff5a5f"}};
-const HEAD = {steam:"Top Sellers (Global) · Top 10", roblox:"Top Playing Now · Top 10", gj:"Hot · Top 10"};
-const ORDER = ["steam","roblox","gj"];
+const RB=[[1, "Steal An Egg", "سرقة البيضة", 585.2], [2, "Adopt Me!", "تبنّني!", 520.3], [3, "Anime Pixel Legends", "أساطير البكسل", 364.5], [4, "Blox Fruits", "فواكه بلوكس", 307.7], [5, "Brookhaven RP", "تقمص بروكهافن", 210.1], [6, "Pet Simulator 99", "محاكي الحيوانات 99", 178.4], [7, "Snipe For Animals", "قنص الحيوانات", 163.7], [8, "99 Nights in the Forest", "99 ليلة في الغابة", 113.9], [9, "Anime Crusaders X", "الصليبيون X", 93.7], [10, "RIVALS", "المنافسون", 83.9]];
+const TAG={"射击": ["Shooter", "إطلاق نار"], "竞技": ["Competitive", "تنافسي"], "合作": ["Co-op", "تعاوني"], "沙盒": ["Sandbox", "صندوق رمل"], "策略": ["Strategy", "استراتيجية"], "开放世界": ["Open World", "عالم مفتوح"], "动作RPG": ["Action RPG", "تقمص أدوار حركي"], "社交RP": ["Social / RP", "اجتماعي / تقمص"], "捉宠": ["Pet Care", "رعاية حيوانات"], "偷蛋大亨": ["Steal & Tycoon", "سرقة وإدارة"], "模拟": ["Simulation", "محاكاة"], "恐怖生存": ["Survival Horror", "رعب البقاء"], "自动化": ["Automation", "أتمتة"], "解谜": ["Puzzle", "أحجية"]};
+const UI={"en": {"kicker": "CREATOR GAME RADAR · DEC 8, 2026", "h1a": "Creator ", "h1em": "Game Radar", "h1b": " · What's topping the charts", "sub": "The current top games on <b>Steam Top Sellers</b>, <b>Roblox Top Playing Now</b> and <b>GameJolt Hot</b>, each with a plain-language gameplay breakdown, a design idea worth borrowing, and a video preview. Use it to find fresh gameplay ideas for your next map or experience.", "sourcesLabel": "Sources", "gamesLabel": "Games", "tagsLabel": "Gameplay tags", "trendTitle": "Cross-platform gameplay trends", "trendSub": "Patterns that show up across the three charts. Facts come from game pages and press coverage; takeaways are our reading. Switch language with the button above.", "trends": [["Strongest pattern", "One IP, two chart slots: Warhammer 40K", "Darktide tops Steam and its Sisters Novitiate class expansion sits at eight at the same time. Class-based co-op with clear roles makes a crowded horde readable, and a single new class gives players a reason to return."], ["Reskin meta", "The collect-and-earn loop keeps changing costume", "On Roblox, Snipe For Animals (new at seven) runs the same pen-and-income loop as Throw Food For Animals, just with a sniper rifle. The mechanic is stable; the theme is the variable."], ["New breakout", "Anime summon-and-awaken hits the top ten", "Anime Pixel Legends (new at three) and Anime Crusaders X (new at nine) both use summon, collect and upgrade systems. Pixel and tower-defense skins are carrying familiar progression loops to new audiences."], ["Sandbox pressure", "A 7-day wipe compresses the whole game", "ROB RUN puts up to 5,000 players in one crime sandbox and resets progress every seven days. The short cycle turns slow accumulation into a weekly sprint and drove a peak of roughly 540,000 concurrent players."], ["Co-op fear", "Horror and roleplay still anchor Roblox", "99 Nights in the Forest holds a top-ten spot with a clear countdown goal, while Brookhaven RP and Adopt Me! stay high on open-ended social play."]], "chartTitle": "Roblox: most-played experiences right now", "chartNote": "Concurrent players, from the official Roblox Top Playing Now chart captured December 8, 2026.", "concurrent": "concurrent", "players": "players", "plat": "Platform", "gameplay": "Gameplay", "all": "All", "countSuffix": " games", "countSuffix1": " game", "headSteam": "Top Sellers (Global) · Top 10", "headRoblox": "Top Playing Now · Top 10", "headGj": "Hot · Top 10", "idea": "Idea:", "noVideo": "No verified video available", "openYT": "Open on YouTube ↗", "searchYT": "Search YouTube ↗", "gamePage": "Game page", "sourceChart": "Source chart", "watchVideo": "Watch video", "searchVideo": "Search video", "footer1": "Data: Steam Top Sellers (Global), Roblox Top Playing Now and GameJolt Hot were captured on December 8, 2026 from each platform's public chart. Charts change daily.", "footer2": "Content: Descriptions are summarised from official game pages and press coverage. Game titles stay in their official English form so they can be searched on each platform. \"Idea\" lines are our own interpretation, not official statements. Videos are official trailers or community gameplay on YouTube and may be region-restricted. This is an unofficial inspiration tool, not an official ranking."}, "ar": {"kicker": "رادار ألعاب المبدعين · 8 ديسمبر 2026", "h1a": "رادار ألعاب ", "h1em": "المبدعين", "h1b": " · ما الذي يتصدر القوائم", "sub": "أبرز الألعاب حالياً على <b>قائمة Steam الأكثر مبيعاً</b> و<b>Roblox الأكثر لعباً الآن</b> و<b>GameJolt الأكثر حرارة</b>، مع شرح مبسط لأسلوب اللعبة، وفكرة تصميم تستحق الاستلهام، ومعاينة فيديو. استخدمها لاكتشاف أفكار جديدة لخريطتك أو تجربتك القادمة.", "sourcesLabel": "المصادر", "gamesLabel": "الألعاب", "tagsLabel": "أنماط اللعب", "trendTitle": "اتجاهات أسلوب اللعب عبر المنصات", "trendSub": "أنماط تظهر عبر القوائم الثلاث. الحقائق من صفحات الألعاب والتغطية الصحفية، والخلاصات قراءة من جانبنا. بدّل اللغة بالزر أعلاه.", "trends": [["النمط الأقوى", "علامة تجارية واحدة، مركزان في القائمة", "تتصدر Darktide قائمة Steam بينما تحتل توسعة فئة Sisters Novitiate المركز الثامن في الوقت نفسه. التعاون القائم على فئات بأدوار واضحة يجعل ساحة الموجات المزدحمة مفهومة، وفئة جديدة واحدة تمنح اللاعبين سبباً للعودة."], ["ظاهرة تغيير القالب", "حلقة الجمع والكسب تواصل تغيير المظهر", "على Roblox، تعمل Snipe For Animals (جديدة في المركز السابع) بنفس حلقة الحظيرة والدخل الموجودة في Throw Food For Animals، لكن ببندقية قنص. الآلية ثابتة والقالب هو المتغير."], ["انطلاقة جديدة", "استدعاء الأنمي والترقية يصلان العشرة الأوائل", "كل من Anime Pixel Legends (جديدة في الثالث) وAnime Crusaders X (جديدة في التاسع) يستخدمان أنظمة الاستدعاء والجمع والترقية. قوالب البكسل والدفاع عن الأبراج تحمل حلقات تطوير مألوفة لجمهور جديد."], ["ضغط صندوق الرمل", "إعادة ضبط كل 7 أيام تضغط اللعبة بأكملها", "تضع ROB RUN حتى 5000 لاعب في صندوق رمل للجريمة وتعيد ضبط التقدم كل سبعة أيام. الدورة القصيرة تحول التراكم البطيء إلى سباق أسبوعي ودفع الذروة إلى حوالي 540 ألف لاعب متزامن."], ["رعب تعاوني", "الرعب والتقمص يرسّخان Roblox", "تحافظ 99 Nights in the Forest على مركز في العشرة الأوائل بهدف عد تنازلي واضح، بينما يبقى Brookhaven RP وAdopt Me! مرتفعين بفضل اللعب الاجتماعي المفتوح."]], "chartTitle": "Roblox: الأكثر لعباً الآن", "chartNote": "عدد اللاعبين المتزامنين، من القائمة الرسمية Roblox Top Playing Now بتاريخ 8 ديسمبر 2026.", "concurrent": "متزامن", "players": "لاعب", "plat": "المنصة", "gameplay": "أسلوب اللعب", "all": "الكل", "countSuffix": " لعبة", "countSuffix1": " لعبة", "headSteam": "الأكثر مبيعاً (عالمياً) · أفضل 10", "headRoblox": "الأكثر لعباً الآن · أفضل 10", "headGj": "الأكثر حرارة · أفضل 10", "idea": "فكرة:", "noVideo": "لا يوجد فيديو مُوثّق متاح", "openYT": "افتح على YouTube ↗", "searchYT": "ابحث على YouTube ↗", "gamePage": "صفحة اللعبة", "sourceChart": "القائمة المصدر", "watchVideo": "شاهد الفيديو", "searchVideo": "ابحث عن فيديو", "footer1": "البيانات: قوائم Steam الأكثر مبيعاً (عالمياً) وRoblox الأكثر لعباً الآن وGameJolt الأكثر حرارة جُمعت في 8 ديسمبر 2026 من القوائم العامة لكل منصة. تتغير القوائم يومياً.", "footer2": "المحتوى: الشروحات ملخّصة من صفحات الألعاب الرسمية والتغطية الصحفية. تُترك أسماء الألعاب بصيغتها الإنجليزية الرسمية لتتمكن من البحث عنها على كل منصة. سطور «الفكرة» قراءة من جانبنا وليست تصريحات رسمية. الفيديوهات عروض رسمية أو لعب من المجتمع على YouTube وقد تكون مقيدة جغرافياً. هذه أداة إلهام غير رسمية، وليست تصنيفاً رسمياً."}};
+const PLAT={"steam": {"name": "Steam", "color": "#1b9bf0"}, "roblox": {"name": "Roblox", "color": "#22a65b"}, "gj": {"name": "GameJolt", "color": "#ff5a5f"}};
+const HEADMAP={"steam": "headSteam", "roblox": "headRoblox", "gj": "headGj"};
+const ORDER=["steam", "roblox", "gj"];
+let LANG = localStorage.getItem("cgr-lang") || "en";
 let state = {platform:"all", tag:"all"};
-
-// build tag chips from data (most frequent first)
-const tagCount = {};
-GAMES.forEach(g=>g.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
-const allTags = Object.keys(tagCount).sort((a,b)=>tagCount[b]-tagCount[a]||a.localeCompare(b));
-const tagrow = document.getElementById("tagrow");
-allTags.forEach(t=>{
-  const c=document.createElement("span"); c.className="chip"; c.dataset.f="tag"; c.dataset.v=t; c.textContent=t; tagrow.appendChild(c);
-});
-document.getElementById("pill-tags").textContent = allTags.length;
-document.getElementById("pill-games").textContent = GAMES.length;
-
 const esc = s => String(s).replace(/[&<>"]/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const t = k => UI[LANG][k];
+const tg = tag => LANG==="ar" ? (TAG[tag]?TAG[tag][1]:tag) : (TAG[tag]?TAG[tag][0]:tag);
+const gname = g => LANG==="ar" ? g.nameAr : g.name;
+const gdesc = g => LANG==="ar" ? g.descAr : g.desc;
+const gidea = g => LANG==="ar" ? g.ideaAr : g.idea;
 
+function setLang(l){
+  LANG = l; localStorage.setItem("cgr-lang", l);
+  document.documentElement.lang = l;
+  document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.title = "Creator Game Radar · " + (l==="ar" ? "رادار ألعاب المبدعين" : "Top Games & Gameplay Ideas");
+  document.querySelectorAll(".langsw button").forEach(b=>b.classList.toggle("on", b.dataset.lang===l));
+  paintStatic(); state={platform:"all",tag:"all"}; buildTagChips(); render(); drawChart();
+}
+function paintStatic(){
+  const u=UI[LANG];
+  document.getElementById("kicker").textContent=u.kicker;
+  document.getElementById("h1a").textContent=u.h1a;
+  document.getElementById("h1em").textContent=u.h1em;
+  document.getElementById("h1b").textContent=u.h1b;
+  document.getElementById("sub").innerHTML=u.sub;
+  document.getElementById("lb-src").textContent=u.sourcesLabel;
+  document.getElementById("lb-games").textContent=u.gamesLabel;
+  document.getElementById("lb-tags").textContent=u.tagsLabel;
+  document.getElementById("trend-title").textContent=u.trendTitle;
+  document.getElementById("trend-sub").textContent=u.trendSub;
+  document.getElementById("chart-title").textContent=u.chartTitle;
+  document.getElementById("chart-note").textContent=u.chartNote;
+  document.getElementById("lb-plat").textContent=u.plat;
+  const lg=document.getElementById("lb-gameplay"); if(lg) lg.textContent=u.gameplay;
+  const pac=document.querySelector(".chip[data-f=platform][data-v=all]"); if(pac) pac.textContent=u.all;
+  document.getElementById("footer1").textContent=u.footer1;
+  document.getElementById("footer2").textContent=u.footer2;
+  const tb=document.getElementById("trends"); tb.innerHTML="";
+  u.trends.forEach((tr,i)=>{
+    const d=document.createElement("div"); d.className="card"+([0,3].includes(i)?" span2":"");
+    d.innerHTML='<span class="tag-inline">'+esc(tr[0])+'</span><h3>'+esc(tr[1])+'</h3><p>'+esc(tr[2])+'</p>';
+    tb.appendChild(d);
+  });
+}
+function buildTagChips(){
+  const cnt={}; GAMES.forEach(g=>g.tags.forEach(x=>cnt[x]=(cnt[x]||0)+1));
+  const tags=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b));
+  const row=document.getElementById("tagrow"); row.innerHTML="";
+  const lbl=document.createElement("span"); lbl.className="flabel"; lbl.id="lb-gameplay"; lbl.textContent=UI[LANG].gameplay; row.appendChild(lbl);
+  const all=document.createElement("span"); all.className="chip on"; all.dataset.f="tag"; all.dataset.v="all"; all.textContent=UI[LANG].all; row.appendChild(all);
+  tags.forEach(x=>{const c=document.createElement("span"); c.className="chip"; c.dataset.f="tag"; c.dataset.v=x; c.textContent=tg(x); row.appendChild(c);});
+  document.getElementById("pill-tags").textContent=tags.length;
+  document.getElementById("pill-games").textContent=GAMES.length;
+}
 function render(){
-  const lists = document.getElementById("lists");
-  lists.innerHTML = "";
-  let shown = 0;
+  const lists=document.getElementById("lists"); lists.innerHTML=""; let shown=0;
   ORDER.forEach(p=>{
-    const items = GAMES.filter(g=>g.p===p &&
-      (state.platform==="all"||state.platform===p) &&
-      (state.tag==="all"||g.tags.includes(state.tag)));
-    if(!items.length) return;
-    shown += items.length;
-    const head = document.createElement("div"); head.className="plat-head";
-    head.innerHTML = `<span class="plat-dot" style="background:${PLAT[p].color}"></span><h2>${PLAT[p].name}</h2><span class="desc">${HEAD[p]}</span>`;
+    const items=GAMES.filter(g=>g.p===p && (state.platform==="all"||state.platform===p) && (state.tag==="all"||g.tags.includes(state.tag)));
+    if(!items.length) return; shown+=items.length;
+    const head=document.createElement("div"); head.className="plat-head";
+    head.innerHTML='<span class="plat-dot" style="background:'+PLAT[p].color+'"></span><h2>'+PLAT[p].name+'</h2><span class="desc">'+esc(t(HEADMAP[p]))+'</span>';
     lists.appendChild(head);
-    const grid = document.createElement("div"); grid.className="grid";
+    const grid=document.createElement("div"); grid.className="grid";
     items.forEach(g=>{
-      const card = document.createElement("div"); card.className="game";
-      const key = ({steam:"steam",roblox:"rb",gj:"gj"})[g.p] + g.r;
-      const vid = VIDEOS[key];
-      const ytSearch = "https://www.youtube.com/results?search_query="+encodeURIComponent(g.yt);
-      const tagsHtml = g.tags.map(t=>`<span class="gtag" data-tag="${esc(t)}">${esc(t)}</span>`).join("");
-      const badge = `<span class="rank">#${g.r}</span><span class="plat-badge" style="background:${PLAT[g.p].color}">${PLAT[g.p].name}</span>`;
-      const preview = vid
-        ? `<div class="preview playable" data-vid="${vid}" data-title="${esc(g.name)}">
-             <img class="thumb" src="assets/thumbs/${key}.jpg" alt="${esc(g.name)} preview" loading="lazy"
-                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${vid}/hqdefault.jpg'" />
-             <span class="play"></span>${badge}
-             <a class="yt-link" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Open on YouTube ↗</a>
-           </div>`
-        : `<div class="preview"><div class="ph">${esc(g.name)}<small>No verified video available</small></div>${badge}
-             <a class="yt-link" href="${ytSearch}" target="_blank" rel="noopener">Search YouTube ↗</a></div>`;
-      card.innerHTML = `${preview}
-        <div class="body">
-          <p class="gtitle">${esc(g.name)}</p>
-          <div class="gtags">${tagsHtml}</div>
-          <p class="gdesc">${esc(g.desc)}</p>
-          <p class="gidea"><b>Idea:</b> ${esc(g.idea)}</p>
-          <div class="glinks">
-            <a href="${g.src}" target="_blank" rel="noopener">${g.p==="gj"?"Game page":"Source chart"} ↗</a>
-            <a href="${vid?'https://www.youtube.com/watch?v='+vid:ytSearch}" target="_blank" rel="noopener">${vid?"Watch video":"Search video"} ↗</a>
-          </div>
-        </div>`;
+      const card=document.createElement("div"); card.className="game";
+      const key=({steam:"steam",roblox:"rb",gj:"gj"})[g.p]+g.r;
+      const vid=VIDEOS[key];
+      const ytSearch="https://www.youtube.com/results?search_query="+encodeURIComponent(g.yt);
+      const tagsHtml=g.tags.map(x=>'<span class="gtag" data-tag="'+esc(x)+'">'+esc(tg(x))+'</span>').join("");
+      const badge='<span class="rank">#'+g.r+'</span><span class="plat-badge" style="background:'+PLAT[g.p].color+'">'+PLAT[g.p].name+'</span>';
+      const preview=vid
+        ? '<div class="preview playable" data-vid="'+vid+'" data-title="'+esc(gname(g))+'"><img class="thumb" src="assets/thumbs/'+key+'.jpg" alt="'+esc(gname(g))+' preview" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg\'"/><span class="play"></span>'+badge+'<a class="yt-link" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">'+t("openYT")+'</a></div>'
+        : '<div class="preview"><div class="ph">'+esc(gname(g))+'<small>'+t("noVideo")+'</small></div>'+badge+'<a class="yt-link" href="'+ytSearch+'" target="_blank" rel="noopener">'+t("searchYT")+'</a></div>';
+      const origLine = LANG==="ar" ? '<p class="gorig">'+esc(g.name)+'</p>' : '';
+      card.innerHTML=preview+'<div class="body"><p class="gtitle">'+esc(gname(g))+'</p>'+origLine+'<div class="gtags">'+tagsHtml+'</div><p class="gdesc">'+esc(gdesc(g))+'</p><p class="gidea"><b>'+t("idea")+'</b> '+esc(gidea(g))+'</p><div class="glinks"><a href="'+g.src+'" target="_blank" rel="noopener">'+(g.p==="gj"?t("gamePage"):t("sourceChart"))+' ↗</a><a href="'+(vid?'https://www.youtube.com/watch?v='+vid:ytSearch)+'" target="_blank" rel="noopener">'+(vid?t("watchVideo"):t("searchVideo"))+' ↗</a></div></div>';
       grid.appendChild(card);
     });
     lists.appendChild(grid);
   });
-  document.getElementById("count").textContent = shown+" game"+(shown===1?"":"s");
+  document.getElementById("count").textContent=shown+(shown===1?t("countSuffix1"):t("countSuffix"));
 }
-
+let chart=null;
+function drawChart(){
+  if(chart){chart.dispose();}
+  chart=echarts.init(document.getElementById("echart"));
+  const data=RB.map(x=>[LANG==="ar"?x[2]:x[1],x[3]]);
+  const rtl=LANG==="ar";
+  chart.setOption({
+    grid:{left:8,right:rtl?18:56,top:10,bottom:8,containLabel:true},
+    tooltip:{trigger:"axis",axisPointer:{type:"shadow"},formatter:p=>p[0].name+": "+Number(p[0].value).toLocaleString()+"k "+t("concurrent")},
+    xAxis:{type:"value",axisLine:{show:false},axisTick:{show:false},splitLine:{lineStyle:{color:"#eceef2"}},axisLabel:{color:"#6b7280"}},
+    yAxis:{type:"category",data:data.map(d=>d[0]).reverse(),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:"#39404f",fontWeight:600,fontFamily:rtl?'"Noto Naskh Arabic",sans-serif':undefined}},
+    series:[{type:"bar",data:data.map(d=>d[1]).reverse(),barWidth:"62%",itemStyle:{color:"#22a65b",borderRadius:rtl?[6,0,0,6]:[0,6,6,0]},label:{show:true,position:rtl?"left":"right",color:"#1d2433",fontWeight:700,formatter:p=>Math.round(p.value).toLocaleString()+"k"}}]
+  });
+}
+document.querySelector(".langsw").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.lang);});
 document.querySelector(".filters").addEventListener("click",e=>{
   const c=e.target.closest(".chip"); if(!c) return;
   document.querySelectorAll('.chip[data-f="'+c.dataset.f+'"]').forEach(x=>x.classList.remove("on"));
   c.classList.add("on"); state[c.dataset.f]=c.dataset.v; render();
 });
 document.getElementById("lists").addEventListener("click",e=>{
-  // play video
   const box=e.target.closest(".preview.playable");
   if(box && !e.target.closest(".yt-link") && !box.dataset.playing){
     box.dataset.playing="1";
@@ -392,31 +286,14 @@ document.getElementById("lists").addEventListener("click",e=>{
     f.allow="autoplay;encrypted-media;picture-in-picture;fullscreen"; f.allowFullscreen=true;
     f.title=box.dataset.title+" preview"; box.appendChild(f); return;
   }
-  // tag click -> filter
-  const t=e.target.closest(".gtag"); if(!t) return;
-  const v=t.dataset.tag;
+  const tgEl=e.target.closest(".gtag"); if(!tgEl) return;
+  const v=tgEl.dataset.tag;
   document.querySelectorAll('.chip[data-f="tag"]').forEach(x=>x.classList.remove("on"));
   const chip=[...document.querySelectorAll('.chip[data-f="tag"]')].find(x=>x.dataset.v===v);
-  if(chip){chip.classList.add("on"); state.tag=v; render();
-    document.querySelector(".filters").scrollIntoView({behavior:"smooth",block:"start"});}
+  if(chip){chip.classList.add("on"); state.tag=v; render(); document.querySelector(".filters").scrollIntoView({behavior:"smooth",block:"start"});}
 });
-
-// Roblox Top Playing Now (concurrent players, thousands) — Oct 20, 2026 snapshot
-const rb = [["Steal An Egg",527],["Brookhaven RP",244],["Adopt Me!",237],["Throw Food For Animals",187],
-["Blox Fruits",176],["99 Nights in the Forest",118],["Murder Mystery 2",95],["RIVALS",93],
-["Hyper Realistic Ragdoll",77],["Jujutsu Shenanigans",73]];
-const chart = echarts.init(document.getElementById("echart"));
-chart.setOption({
-  grid:{left:8,right:56,top:10,bottom:8,containLabel:true},
-  tooltip:{trigger:"axis",axisPointer:{type:"shadow"},formatter:p=>p[0].name+": "+Number(p[0].value).toLocaleString()+"k concurrent"},
-  xAxis:{type:"value",axisLine:{show:false},axisTick:{show:false},splitLine:{lineStyle:{color:"#eceef2"}},axisLabel:{color:"#6b7280"}},
-  yAxis:{type:"category",data:rb.map(d=>d[0]).reverse(),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:"#39404f",fontWeight:600}},
-  series:[{type:"bar",data:rb.map(d=>d[1]).reverse(),barWidth:"62%",
-    itemStyle:{color:"#22a65b",borderRadius:[0,6,6,0]},
-    label:{show:true,position:"right",color:"#1d2433",fontWeight:700,formatter:p=>Math.round(p.value).toLocaleString()+"k"}}]
-});
-window.addEventListener("resize",()=>chart.resize());
-render();
+window.addEventListener("resize",()=>{if(chart)chart.resize();});
+setLang(LANG);
 </script>
 </body>
 </html>
