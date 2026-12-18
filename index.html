@@ -96,7 +96,7 @@
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
-      <div class="kicker" id="kicker">CREATOR GAME RADAR · DEC 8, 2026</div>
+      <div class="kicker" id="kicker">CREATOR GAME RADAR · DEC 18, 2026</div>
       <div class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">AR</button></div>
     </div>
     <h1><span id="h1a">Creator </span><span class="em" id="h1em">Game Radar</span><span id="h1b"> · What's topping the charts</span></h1>
@@ -140,46 +140,471 @@
   </footer>
 </div>
 <script>
-const VIDEOS = {"steam1": "-V_r-jXHslc", "steam2": "6J2tgFTVcNU", "steam3": "M1pK-GEB34I", "steam4": "-cSFPIwMEq4", "steam5": "UMJb_mkqynU", "steam6": "TokEBTDxO5U", "steam7": "u_dgDRXLfcs", "steam8": "bS2VDKLghLU", "steam9": "-dCEr1a3qz4", "steam10": "wB5Xt_2Rh9M", "rb1": "GVTeMVqFJzI", "rb2": "ZrVwFcllsfA", "rb3": "7m9DYcvw5jc", "rb4": "W8QWG2MCZOc", "rb5": "6yDbYlgn2SA", "rb6": "cHES4wLAkGc", "rb7": "gpi9kx-iVwY", "rb8": "i6gUV4LwzVE", "rb9": "-5tXW-nCS_4", "rb10": "h-tbGuHFaqE", "gj1": "_CTou6eEGG8", "gj2": "sDkC4hTYNTw", "gj3": "DRShkD6cIOk", "gj4": "2y4WrTFs2kE", "gj5": "r6n-CfUhdlY", "gj7": "uDQSQ-029Jc", "gj8": "JtKr2je5gec", "gj9": "QfJSRGAvSyc", "gj10": "VbFZFto8Naw"};
+const VIDEOS = {"steam1": "-V_r-jXHslc", "steam2": "E3Huy2cdih0", "steam3": "NpK-q2hoazc", "steam4": "vZV1pQP09p8", "steam5": "okFSR8CCOPY", "steam6": "-cSFPIwMEq4", "steam7": "u_dgDRXLfcs", "steam8": "Vq8dp3PQ22I", "steam9": "8A7A1X1TVNc", "steam10": "yLFRQaQT0qM", "rb1": "7m9DYcvw5jc", "rb2": "GVTeMVqFJzI", "rb3": "ZrVwFcllsfA", "rb4": "W8QWG2MCZOc", "rb5": "6yDbYlgn2SA", "rb6": "cHES4wLAkGc", "rb7": "gpi9kx-iVwY", "rb8": "i6gUV4LwzVE", "rb9": "0SAmzM5OJzs", "rb10": "9KN1scXEqJs", "gj1": "_CTou6eEGG8", "gj2": "sDkC4hTYNTw", "gj3": "DRShkD6cIOk", "gj4": "2y4WrTFs2kE", "gj5": "r6n-CfUhdlY", "gj7": "uDQSQ-029Jc", "gj8": "JtKr2je5gec", "gj9": "QfJSRGAvSyc", "gj10": "VbFZFto8Naw"};
 const GAMES = [
-{p:"steam",r:1,name:"Warhammer 40,000: Darktide",nameAr:"Warhammer 40,000: Darktide",tags:["射击", "合作"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Warhammer 40k Darktide gameplay",desc:"Fatshark's 4-player co-op horde shooter in the Warhammer 40K universe. Mix melee and gunplay, pick a class and work as a team against endless waves. It takes the top spot this week.",descAr:"لعبة إطلاق نار تعاونية من Fatshark في عالم Warhammer 40K. تمزج بين القتال اليدوي والأسلحة النارية، مع اختيار فئة والعمل الجماعي ضد موجات لا تنتهي. احتلت المركز الأول هذا الأسبوع.",idea:"Class-based co-op with clear roles turns a crowded battlefield into readable teamwork.",ideaAr:"العمل الجماعي القائم على الفئات ذات الأدوار الواضحة يحول ساحة المعركة المزدحمة إلى تعاون مفهوم."},
-{p:"steam",r:2,name:"Counter-Strike 2",nameAr:"Counter-Strike 2",tags:["射击", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Counter-Strike 2 gameplay",desc:"Valve's tactical 5v5 shooter. Short rounds, no respawn within a round, and a per-round economy decide what each player can buy. Skins and a mature esports scene keep it near the top.",descAr:"لعبة Valve التكتيكية 5 ضد 5. جولات قصيرة، لا إحياء داخل الجولة، واقتصاد كل جولة يحدد ما يمكن لكل لاعب شراؤه. الأسلحة التجميلية ومشهد إسبورتي ناضج يبقيانها في المقدمة.",idea:"A round economy creates tension without complex content.",ideaAr:"اقتصاد الجولات يخلق توتراً دون محتوى معقد."},
-{p:"steam",r:3,name:"ROB RUN",nameAr:"ROB RUN",tags:["沙盒", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"ROB RUN game gameplay",desc:"Kefir's free online crime sandbox: up to 5,000 players share a city as civilian, robber or police. Rob a store or bank, launder the loot and drive out of town. Progress resets every 7 days. Peaked at roughly 540,000 concurrent players.",descAr:"لعبة Kefir المجانية للجريمة عبر الإنترنت: حتى 5000 لاعب في مدينة واحدة كمدني أو لص أو شرطي. اسرق المتجر أو البنك، وغسل المسروقات، وقُد بسيارتك للخروج من المدينة. يُعاد ضبط التقدم كل 7 أيام. بلغت ذروتها حوالي 540 ألف لاعب متزامن.",idea:"A 7-day wipe compresses the whole progression arc into a short, high-pressure sprint.",ideaAr:"إعادة الضبط كل 7 أيام تضغط كامل منحنى التطور في سباق قصير وعالي الضغط."},
-{p:"steam",r:4,name:"Dota 2",nameAr:"Dota 2",tags:["竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Dota 2 gameplay trailer",desc:"Valve's free-to-play MOBA. Two teams of five pick heroes with unique kits and fight to destroy the enemy base. Deep mechanics and The International keep a large player base.",descAr:"لعبة Valve المجانية من نوع MOBA. فريقان من خمسة يختارون أبطالاً بمجموعات فريدة ويتقاتلون لتدمير قاعدة الخصم. الآليات العميقة وبطولة The International تحافظ على قاعدة لاعبين كبيرة.",idea:"Distinct hero roles make matches different from a small rule set.",ideaAr:"أدوار الأبطال المتمايزة تجعل كل مباراة مختلفة انطلاقاً من قواعد بسيطة."},
-{p:"steam",r:5,name:"Apex Legends",nameAr:"Apex Legends",tags:["射击", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Apex Legends gameplay",desc:"Respawn's free battle royale. Pick a Legend with a unique ability and fight in three-player squads. A ping system lets teammates communicate without voice chat.",descAr:"لعبة Respawn المجانية من نوع Battle Royale. اختر بطلاً بقدرة فريدة وقاتل في فرق من ثلاثة. نظام الإشارة يسمح للاعبين بالتواصل دون المحادثة الصوتية.",idea:"The ping system supports teamwork when players don't share a language.",ideaAr:"نظام الإشارة يدعم العمل الجماعي عندما لا يتشارك اللاعبون لغة واحدة."},
-{p:"steam",r:6,name:"Warhammer 40,000: Dawn of War IV",nameAr:"Warhammer 40,000: Dawn of War IV",tags:["策略", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Warhammer 40k Dawn of War 4 gameplay",desc:"The fourth entry in Relic's real-time strategy series set in Warhammer 40K. Build a base, command squads and fight across a war-torn galaxy. New to the top sellers this week.",descAr:"الجزء الرابع من سلسلة استراتيجية الوقت الحقيقي من Relic في عالم Warhammer 40K. ابنِ قاعدة، وقم بقيادة الفرق، وقاتل عبر مجرة مزقة. دخلت قائمة الأكثر مبيعاً هذا الأسبوع.",idea:"RTS squad control trades mechanical aim for planning and positioning.",ideaAr:"التحكم بالفرق في استراتيجية الوقت الحقيقي يستبدل دقة التصويب بالتخطيط والتموضع."},
-{p:"steam",r:7,name:"PUBG: BATTLEGROUNDS",nameAr:"PUBG: BATTLEGROUNDS",tags:["射击", "竞技"],src:"https://store.steampowered.com/charts/topselling/global",yt:"PUBG Battlegrounds gameplay",desc:"The battle royale that popularised the genre. Up to 100 players drop onto a large map, scavenge weapons and gear, and fight inside a shrinking safe zone until one squad remains.",descAr:"لعبة Battle Royale التي نشّرت هذا النوع. يهبط حتى 100 لاعب في خريطة كبيرة، يجمعون الأسلحة والمعدات، ويقاتلون داخل منطقة آمنة تتقلص حتى يبقى فريق واحد.",idea:"Loot-then-shrink pacing is a proven structure for large matches.",ideaAr:"إيقاع الجمع ثم التقلص بنية مجربة للمباريات الكبيرة."},
-{p:"steam",r:8,name:"Warhammer 40,000: Darktide - Sisters Novitiate Class",nameAr:"Warhammer 40,000: Darktide - Sisters Novitiate Class",tags:["射击", "合作"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Darktide Sisters Novitiate class gameplay",desc:"A new class expansion for Darktide, the co-op horde shooter. A distinct melee-and-faith playstyle gives the game a fresh reason to return, and helped the base game and this DLC both chart this week.",descAr:"توسعة فئة جديدة للعبة Darktide التعاونية. أسلوب لعب يجمع القتال اليدوي والإيمان يمنح اللعبة سبباً جديداً للعودة، وساعد اللعبة الأساسية وهذه التوسعة على دخول القائمة هذا الأسبوع.",idea:"A single new class can re-energise an older co-op game without a sequel.",ideaAr:"فئة جديدة واحدة يمكنها إحياء لعبة تعاونية قديمة دون جزء جديد."},
-{p:"steam",r:9,name:"Cyberpunk 2077",nameAr:"Cyberpunk 2077",tags:["开放世界", "动作RPG"],src:"https://store.steampowered.com/charts/topselling/global",yt:"Cyberpunk 2077 gameplay",desc:"CD Projekt Red's open-world action RPG in Night City, mixing first-person shooting, hacking and branching quests. It returns to the chart this week.",descAr:"لعبة CD Projekt Red مفتوحة العالم في مدينة Night City، تجمع إطلاق النار من المنظور الأول والقرصنة والمهام المتشعبة. عادت إلى القائمة هذا الأسبوع.",idea:"One dense, distinctive city with clear districts can carry a whole game.",ideaAr:"مدينة واحدة كثيفة ومميزة بأحياء واضحة يمكنها حمل لعبة بأكملها."},
-{p:"steam",r:10,name:"Grand Theft Auto V Enhanced",nameAr:"Grand Theft Auto V Enhanced",tags:["开放世界", "动作RPG"],src:"https://store.steampowered.com/charts/topselling/global",yt:"GTA 5 Enhanced gameplay",desc:"Rockstar's open-world crime game in its enhanced PC edition, with upgraded visuals and loading. Players roam Los Santos, take on missions and build a criminal empire.",descAr:"لعبة Rockstar مفتوحة العالم للجريمة بإصدار محسّن على الكمبيوتر، مع رسوم وتحميل مُحسَّنين. يتجول اللاعبون في Los Santos وينفذون المهام ويبنون إمبراطورية إجرامية.",idea:"A living city plus a long-running online mode keeps a game relevant for years.",ideaAr:"مدينة حية مع نمط أونلاين طويل الأمد يحافظان على أهمية اللعبة لسنوات."},
-{p:"roblox",r:1,name:"Steal An Egg",nameAr:"Steal An Egg",tags:["偷蛋大亨", "模拟"],src:"https://www.roblox.com/charts",yt:"Roblox Steal An Egg gameplay",desc:"The most-played experience at about 585K concurrent. Steal an egg, bring it home, hatch pets that earn money, and spend it on treadmills and base upgrades.",descAr:"التجربة الأكثر لعباً بحوالي 585 ألف متزامن. اسرق بيضة، أحضرها إلى قاعدتك، فقس حيوانات تدر المال، وأنفقه على أجهزة التمرين وتطوير القاعدة.",idea:"Risk while carrying plus passive income: the thrill is the run home.",ideaAr:"المخاطرة أثناء الحمل مع دخل سلبي: الإثارة في الرحلة إلى القاعدة."},
-{p:"roblox",r:2,name:"Adopt Me!",nameAr:"Adopt Me!",tags:["社交RP", "捉宠"],src:"https://www.roblox.com/charts",yt:"Roblox Adopt Me gameplay",desc:"About 520K concurrent this week. Adopt and raise pets, trade with other players and build a home.",descAr:"حوالي 520 ألف متزامن هذا الأسبوع. تبنَّ وربّ الحيوانات الأليفة، وتاجر مع اللاعبين الآخرين، وابنِ منزلاً.",idea:"Collecting and trading create a long-term social reason to return.",ideaAr:"الجمع والمقايضة يخلقان سبباً اجتماعياً طويل الأمد للعودة."},
-{p:"roblox",r:3,name:"Anime Pixel Legends",nameAr:"Anime Pixel Legends",tags:["动作RPG", "竞技"],src:"https://www.roblox.com/charts",yt:"Roblox Anime Pixel Legends gameplay",desc:"New at number three, about 365K concurrent. Summon anime-style pixel heroes (70+), awaken them into stronger forms, form a guild, fight raid bosses and earn rewards while offline. Launched in late November 2026.",descAr:"جديدة في المركز الثالث بحوالي 365 ألف متزامن. استدعِ أبطالاً بكسلспособ أنمي (أكثر من 70)، أيقظهم بأشكال أقوى، كوّن نقابة، وقاتل زعماء الغارات، واحصل على مكافآت أثناء عدم الاتصال. أُطلقت أواخر نوفمبر 2026.",idea:"Summon-collect-awaken plus guild raids is a proven mobile-style progression loop on Roblox.",ideaAr:"الاستدعاء والجمع والإيقاظ مع غارات النقابة حلقة تطوير مجربة بنمط الهاتف على Roblox."},
-{p:"roblox",r:4,name:"Blox Fruits",nameAr:"Blox Fruits",tags:["动作RPG"],src:"https://www.roblox.com/charts",yt:"Roblox Blox Fruits gameplay",desc:"About 308K concurrent. Train as a swordsman or fruit user and sail between seas to fight stronger enemies.",descAr:"حوالي 308 ألف متزامن. تدرّب كسياف أو مستخدم فواكه وأبحر بين البحار لمقاتلة أعداء أقوى.",idea:"A class-style choice combined with a map of progressive seas.",ideaAr:"اختيار يشبه الفئات مع خريطة بحار تتدرج في الصعوبة."},
-{p:"roblox",r:5,name:"Brookhaven RP",nameAr:"Brookhaven RP",tags:["社交RP"],src:"https://www.roblox.com/charts",yt:"Roblox Brookhaven RP gameplay",desc:"About 210K concurrent. Free roleplay: buy a house, drive a car and act out stories with no win condition.",descAr:"حوالي 210 ألف متزامن. تقمص أدوار حر: اشترِ منزلاً، قد سيارة، ومثّل قصصاً دون شرط فوز.",idea:"An open-ended sandbox with UGC storytelling leaves room for players to write their own fun.",ideaAr:"صندوق رمل مفتوح مع سرد من صنع اللاعبين يترك مجالاً لهم لصنع متعتهم."},
-{p:"roblox",r:6,name:"Pet Simulator 99",nameAr:"Pet Simulator 99",tags:["捉宠", "模拟"],src:"https://www.roblox.com/charts",yt:"Roblox Pet Simulator 99 gameplay",desc:"About 178K concurrent, back in the top ten. Hatch pets, make them stronger and use them to break blocks and earn coins across worlds.",descAr:"حوالي 178 ألف متزامن، عاد إلى العشرة الأوائل. فقس حيوانات أليفة، قوِّها، واستخدمها لكسر الكتل وجمع العملات عبر العوالم.",idea:"Simple repeatable hatching plus visible number growth keeps a long-running game alive.",ideaAr:"فقس بسيط قابل للتكرار مع نمو مرئي في الأرقام يحافظ على حياة لعبة قديمة."},
-{p:"roblox",r:7,name:"Snipe For Animals",nameAr:"Snipe For Animals",tags:["偷蛋大亨", "模拟"],src:"https://www.roblox.com/charts",yt:"Roblox Snipe For Animals gameplay",desc:"New at number seven, about 164K concurrent. Snipe animals from as far as you can, keep them in a pen to earn money, buy better guns and train Range on dummy stands. By Marde Studios, launched November 14, 2026.",descAr:"جديدة في المركز السابع بحوالي 164 ألف متزامن. اصطد الحيوانات من أبعد مسافة، احبسها في حظيرة لتدر المال، اشترِ بنادق أفضل وتدرّب على المدى. من Marde Studios، أُطلقت في 14 نوفمبر 2026.",idea:"Same collect-and-earn core as Throw Food For Animals, reskinned as sniping — a clear proof of the reskin meta.",ideaAr:"نفس نواة الجمع والكسب في Throw Food For Animals بقالب قنص — دليل واضح على ظاهرة تغيير القالب."},
-{p:"roblox",r:8,name:"99 Nights in the Forest",nameAr:"99 Nights in the Forest",tags:["恐怖生存"],src:"https://www.roblox.com/charts",yt:"Roblox 99 Nights in the Forest gameplay",desc:"About 114K concurrent. Build a camp with friends and last 99 nights while something watches from the dark.",descAr:"حوالي 114 ألف متزامن. ابنِ مخيماً مع أصدقائك وعش 99 ليلة بينما شيء ما يراقبك من الظلام.",idea:"A clear countdown goal gives co-op survival built-in structure.",ideaAr:"هدف العد التنازلي الواضح يمنح البقاء التعاوني بنية جاهزة."},
-{p:"roblox",r:9,name:"Anime Crusaders X",nameAr:"Anime Crusaders X",tags:["策略", "竞技"],src:"https://www.roblox.com/charts",yt:"Roblox Anime Crusaders X gameplay",desc:"New at number nine, about 94K concurrent. Anime tower defense: summon and collect units, place them to hold waves, then upgrade traits, stats and relics between runs.",descAr:"جديدة في المركز التاسع بحوالي 94 ألف متزامن. دفاع أبراج بأنمي: استدعِ واجمع الوحدات، ضعها لصد الموجات، ثم طوِّر السمات والإحصائيات بين الجولات.",idea:"Tower defense with deep between-run upgrades gives a simple match a long progression tail.",ideaAr:"الدفاع عن الأبراج مع ترقيات عميقة بين الجولات يمنح مباراة بسيطة ذيلاً طويلاً من التطور."},
-{p:"roblox",r:10,name:"RIVALS",nameAr:"RIVALS",tags:["射击", "竞技"],src:"https://www.roblox.com/charts",yt:"Roblox RIVALS gameplay",desc:"About 84K concurrent. Competitive shooter with first-to-five duels from 1v1 to 5v5.",descAr:"حوالي 84 ألف متزامن. لعبة إطلاق نار تنافسية بمنازلات من 1 ضد 1 إلى 5 ضد 5، والفوز بأول خمسة انتصارات.",idea:"Short rounds with a simple win condition keep queueing painless.",ideaAr:"جولات قصيرة وشرط فوز بسيط يجعلان الانتظار سلساً."},
-{p:"gj",r:1,name:"Thank You Bus Driver",nameAr:"Thank You Bus Driver",tags:["模拟"],src:"https://gamejolt.com/games/thank-you-bus-driver/1105155",yt:"Thank You Bus Driver Double Fine gameplay",desc:"Double Fine's chaotic bus-driving game ($4.99). The depot's rules change every day, rulebreaking passengers can be thrown off, and reaching the next stop may mean a shortcut through a cornfield.",descAr:"لعبة Double Fine الفوضوية لقيادة الحافلة (4.99$). قواعد المستودع تتغير يومياً، ويمكن رمي الركاب المخالفين، والوصول للمحطة التالية قد يعني اختصاراً عبر حقل ذرة.",idea:"Daily-changing rules make a simple driving loop feel new every shift.",ideaAr:"القواعد المتغيرة يومياً تجعل حلقة القيادة البسيطة جديدة كل وردية."},
-{p:"gj",r:2,name:"Super Yooka-Laylee Kart",nameAr:"Super Yooka-Laylee Kart",tags:["竞技"],src:"https://gamejolt.com/games/Super-Yooka-Laylee-Kart/1101471",yt:"Super Yooka-Laylee Kart gameplay",desc:"Playtonic's kart racer in wishlist and playtest stage. Getting hit builds a Rage meter; unleashing it triggers revenge abilities that can flip a race.",descAr:"لعبة سباق الكارت من Playtonic في مرحلة التمنيات والاختبار. التعرض للضرب يبني مقياس الغضب، وإطلاقه يفعّل قدرات انتقام قد تقلب السباق.",idea:"Comeback mechanics turn frustration into a payoff.",ideaAr:"آليات العودة تحول الإحباط إلى مكافأة."},
-{p:"gj",r:3,name:"Floor Plan: Slap Out Of It!",nameAr:"Floor Plan: Slap Out Of It!",tags:["解谜"],src:"https://gamejolt.com/games/floorplanslapoutofit/1094592",yt:"Floor Plan Slap Out Of It gameplay",desc:"A slap-and-solve adventure combining slapstick humour with puzzles in a sandbox of secrets. The VR Floor Plan series reimagined for PC.",descAr:"مغامرة «اصفع وحل» تجمع الكوميديا والأحاجيز في صندوق رمل مليء بالأسرار. سلسلة Floor Plan للواقع الافتراضي مُعاد تخيلها على الكمبيوتر.",idea:"Comedy and physical interaction can carry puzzle design.",ideaAr:"الكوميديا والتفاعل الفيزيائي يمكنهما حمل تصميم الأحاجيز."},
-{p:"gj",r:4,name:"StormStriker",nameAr:"StormStriker",tags:["射击", "竞技"],src:"https://gamejolt.com/games/StormStrikerGG/1094300",yt:"StormStriker game play trailer",desc:"A free-to-play 5v5 third-person hero shooter with colourful characters and an emphasis on teamplay.",descAr:"لعبة إطلاق نار مجانية 5 ضد 5 من المنظور الثالث بشخصيات ملونة وتأكيد على العمل الجماعي.",idea:"Hero choice plus 5v5 teamplay is a familiar format; distinct characters set it apart.",ideaAr:"اختيار الأبطال مع لعب جماعي 5 ضد 5 قالب مألوف؛ الشخصيات المميزة هي ما يميزه."},
-{p:"gj",r:5,name:"Optimum Link",nameAr:"Optimum Link",tags:["模拟"],src:"https://gamejolt.com/games/optimumlink/203896",yt:"Optimum Link game",desc:"A sandbox of surrealism by Protoria Studios: explore random open levels, spawn objects and create chaos with telekinesis, laser guns and spray paint.",descAr:"صندوق رمل سريالي من Protoria Studios: استكشف مستويات عشوائية مفتوحة، أنشئ أشياء، واصنع فوضى بالتحريك الذهني ومسدسات الليزر والطلاء.",idea:"Physical tools plus random levels make for emergent play.",ideaAr:"الأدوات الفيزيائية مع المستويات العشوائية تخلق لعباً ناشئاً."},
-{p:"gj",r:6,name:"Stairway to Nowhere",nameAr:"Stairway to Nowhere",tags:["解谜"],src:"https://gamejolt.com/games/stn/80453",yt:"Stairway to Nowhere game gameplay",desc:"A physics arcade game: climb as high as you can without being swallowed by rising lava. It gets harder the higher you go, and you can dash downward as a risk trade-off.",descAr:"لعبة فيزيائية: اصعد أعلى ما يمكنك دون أن تبتلعك الحمم الصاعدة. تزداد صعوبة كلما ارتفعت، ويمكنك الاندفاع للأسفل كمقايضة مخاطرة.",idea:"A rising hazard is one of the simplest ways to create constant pressure.",ideaAr:"الخطر الصاعد من أبسط طرق خلق ضغط مستمر."},
-{p:"gj",r:7,name:"SuperWEIRD: Idle Automation",nameAr:"SuperWEIRD: Idle Automation",tags:["自动化", "模拟"],src:"https://gamejolt.com/games/SuperWEIRD/1019550",yt:"SuperWEIRD Idle Automation gameplay",desc:"A short alpha of a larger game: automate an army of lemming-like bots to clean the world of Goofy Goo, build bases, fight monsters and collect treasure, with two-player local co-op.",descAr:"نسخة تجريبية قصيرة من لعبة أكبر: أتْمِت جيشاً من الروبوتات لتنظيف العالم من Goofy Goo، وابنِ قواعد، وقاتل الوحوش واجمع الكنوز، مع تعاون محلي للاعبين.",idea:"Idle production chains with a light threat layer.",ideaAr:"سلاسل إنتاج خاملة مع طبقة تهديد خفيفة."},
-{p:"gj",r:8,name:"SKYFEAR",nameAr:"SKYFEAR",tags:["射击", "竞技"],src:"https://gamejolt.com/games/Skyfear/1061300",yt:"SKYFEAR game",desc:"A prehistoric dragon aerial arena shooter by Protoria Studios. Breathe fire, fire bolts, dodge and roll, with offline play earning the same progression as multiplayer.",descAr:"لعبة إطلاق نار جوية بتنانين ما قبل التاريخ من Protoria Studios. انفخ النار وأطلق المقذوفات وتفادَّ، مع تطور متساوٍ في اللعب دون اتصال.",idea:"Offline progression parity lowers the barrier for players with slow connections.",ideaAr:"مساواة التطور دون اتصال تخفض الحاجز أمام اللاعبين ذوي الاتصال البطيء."},
-{p:"gj",r:9,name:"XANNIBAN",nameAr:"XANNIBAN",tags:["射击", "恐怖生存"],src:"https://gamejolt.com/games/xanniban/745016",yt:"XANNIBAN game gameplay",desc:"A first-person action-horror shooter mixing planning and reflexes. Lure, counter and trap adaptive machines in a rogue corporation's facility using tools such as a flare gun and caliper.",descAr:"لعبة إطلاق نار رعب من المنظور الأول تجمع التخطيط وردود الفعل. أغوِ الآلات المتكيفة واصدها واحبسها في منشأة شركة مارقة باستخدام أدوات مثل مسدس الإشارة.",idea:"Trap-and-contain enemies encourage planning over pure aim.",ideaAr:"اصطياد الأعداء واحتواؤهم يشجع التخطيط على حساب الدقة وحدها."},
-{p:"gj",r:10,name:"Hamachi the Psychotic Killer",nameAr:"Hamachi the Psychotic Killer",tags:["动作RPG"],src:"https://gamejolt.com/games/hamachithepsychotickiller/334593",yt:"Hamachi game",desc:"A pixel platformer where you play the villain: a piece of tofu possessed by a demon queen. Kill, spare or ignore civilians across three routes and different endings.",descAr:"لعبة منصات بكسلية تلعب فيها الشرير: قطعة توفو تسكنها ملكة شياطين. اقتل المدنيين أو اتركهم أو تجاهلهم عبر ثلاثة مسارات ونهايات مختلفة.",idea:"Moral-choice routes give a small platformer replay value.",ideaAr:"مسارات الخيار الأخلاقي تمنح لعبة منصات صغيرة قيمة إعادة اللعب."}
+{
+"p": "steam",
+"r": 1,
+"name": "Counter-Strike 2",
+"nameAr": "Counter-Strike 2",
+"tags": [
+"射击",
+"竞技"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "Counter-Strike 2 gameplay",
+"desc": "Valve's tactical 5v5 shooter. Short rounds, no respawn within a round, and a per-round economy decide what each player can buy. Skins and a mature esports scene keep it near the top.",
+"descAr": "لعبة Valve التكتيكية 5 ضد 5. جولات قصيرة، لا إحياء داخل الجولة، واقتصاد كل جولة يحدد ما يمكن لكل لاعب شراؤه. الأسلحة التجميلية ومشهد إسبورتي ناضج يبقيانها في المقدمة.",
+"idea": "A round economy creates tension without complex content.",
+"ideaAr": "اقتصاد الجولات يخلق توتراً دون محتوى معقد."
+},
+{
+"p": "steam",
+"r": 2,
+"name": "ELDEN RING",
+"nameAr": "ELDEN RING",
+"tags": [
+"开放世界",
+"动作RPG"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "ELDEN RING official gameplay reveal",
+"desc": "FromSoftware's open-world action RPG in the Lands Between. Explore a dense, vertical world, build a character around weapons and magic, and learn bosses through retries rather than quest markers. Still a top-ten seller this week.",
+"descAr": "لعبة تقمص أدوار حركية مفتوحة العالم من FromSoftware في Lands Between. استكشف عالماً كثيفاً متعدد المستويات، ابنِ شخصيتك حول الأسلحة والسحر، وتعلّم زعماء اللعبة بالمحاولة لا بعلامات المهام. لا تزال ضمن العشرة الأوائل هذا الأسبوع.",
+"idea": "Make exploration itself a progression system: visible landmarks lure players into optional fights and build knowledge.",
+"ideaAr": "اجعل الاستكشاف نظام تطوير بحد ذاته: معالم واضحة تجذب اللاعبين إلى معارك اختيارية وتبني المعرفة."
+},
+{
+"p": "steam",
+"r": 3,
+"name": "Path of Exile 2",
+"nameAr": "Path of Exile 2",
+"tags": [
+"动作RPG",
+"策略"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "Path of Exile 2 official gameplay trailer",
+"desc": "Grinding Gear Games' dark action RPG with a skill-gem system, a six-act campaign and a deep endgame. Builds are assembled from gems and support links rather than fixed classes, so experimentation is the core loop.",
+"descAr": "لعبة تقمص أدوار حركية داكنة من Grinding Gear Games مع نظام أحجار المهارات وحملة من ستة فصول ونهاية لعبة عميقة. تُبنى الشخصيات من الأحجار والروابط لا من فئات ثابتة، والتجريب هو الحلقة الأساسية.",
+"idea": "Modular skills turn buildcrafting into content: every new gem can change how a familiar map plays.",
+"ideaAr": "المهارات المعيارية تجعل بناء الشخصية محتوى بحد ذاته: كل حجر جديد قد يغير طريقة لعب خريطة مألوفة."
+},
+{
+"p": "steam",
+"r": 4,
+"name": "AION 2",
+"nameAr": "AION 2",
+"tags": [
+"开放世界",
+"竞技"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "AION 2 official gameplay trailer gamescom 2026",
+"desc": "NC's next-generation MMORPG, now on Steam/PURPLE. A world 36 times larger than the original, free flight, underwater exploration, aerial combat, dungeons and large faction battles; early access began in late September 2026.",
+"descAr": "لعبة MMORPG الجديدة من NC على Steam وPURPLE. عالم أكبر 36 مرة من الأصل، وطيران حر واستكشاف تحت الماء وقتال جوي وزنائن ومعارك فصائل كبيرة. بدأ الوصول المبكر في أواخر سبتمبر 2026.",
+"idea": "Traversal can be the headline mechanic: flight and underwater movement turn distance into a skill expression.",
+"ideaAr": "يمكن أن يكون التنقل هو الآلية الرئيسية: الطيران والحركة تحت الماء يحولان المسافة إلى مهارة."
+},
+{
+"p": "steam",
+"r": 5,
+"name": "Baldur's Gate 3",
+"nameAr": "Baldur's Gate 3",
+"tags": [
+"策略",
+"动作RPG"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "Baldur's Gate 3 official gameplay trailer",
+"desc": "Larian's turn-based D&D RPG. Party-based combat, readable environmental interactions and choices that ripple through the story made it a long-tail single-player hit.",
+"descAr": "لعبة Larian بنظام أدوار D&D وأدوار متناوبة. قتال الفريق، وتفاعلات بيئية واضحة، وقرارات تؤثر في القصة جعلتها نجاحاً طويل الأمد للاعب الفردي.",
+"idea": "Give players multiple valid solutions to the same encounter; systemic interactions create stories players want to share.",
+"ideaAr": "امنح اللاعبين أكثر من حل صالح للمواجهة نفسها؛ التفاعلات المنهجية تخلق قصصاً يريد اللاعبون مشاركتها."
+},
+{
+"p": "steam",
+"r": 6,
+"name": "Dota 2",
+"nameAr": "Dota 2",
+"tags": [
+"竞技"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "Dota 2 gameplay trailer",
+"desc": "Valve's free-to-play MOBA. Two teams of five pick heroes with unique kits and fight to destroy the enemy base. Deep mechanics and The International keep a large player base.",
+"descAr": "لعبة Valve المجانية من نوع MOBA. فريقان من خمسة يختارون أبطالاً بمجموعات فريدة ويتقاتلون لتدمير قاعدة الخصم. الآليات العميقة وبطولة The International تحافظ على قاعدة لاعبين كبيرة.",
+"idea": "Distinct hero roles make matches different from a small rule set.",
+"ideaAr": "أدوار الأبطال المتمايزة تجعل كل مباراة مختلفة انطلاقاً من قواعد بسيطة."
+},
+{
+"p": "steam",
+"r": 7,
+"name": "Cyberpunk 2077",
+"nameAr": "Cyberpunk 2077",
+"tags": [
+"开放世界",
+"动作RPG"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "Cyberpunk 2077 gameplay",
+"desc": "CD Projekt Red's open-world action RPG in Night City, mixing first-person shooting, hacking and branching quests. It stays in the top ten this week.",
+"descAr": "لعبة CD Projekt Red مفتوحة العالم في مدينة Night City، تجمع إطلاق النار من المنظور الأول والقرصنة والمهام المتشعبة. تواصل التواجد في القائمة هذا الأسبوع.",
+"idea": "One dense, distinctive city with clear districts can carry a whole game.",
+"ideaAr": "مدينة واحدة كثيفة ومميزة بأحياء واضحة يمكنها حمل لعبة بأكملها."
+},
+{
+"p": "steam",
+"r": 8,
+"name": "War Thunder",
+"nameAr": "War Thunder",
+"tags": [
+"射击",
+"竞技"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "War Thunder gameplay trailer",
+"desc": "Gaijin's free-to-play vehicular combat game spanning aircraft, tanks and ships. Realistic vehicle trees, combined battles and frequent updates keep a large player base engaged.",
+"descAr": "لعبة Gaijin المجانية للقتال بالمركبات، وتضم طائرات ودبابات وسفناً. أشجار مركبات واقعية ومعارك مشتركة وتحديثات مستمرة تحافظ على قاعدة لاعبين كبيرة.",
+"idea": "A shared progression tree across several vehicle types gives one game many ways to specialise.",
+"ideaAr": "شجرة تطوير مشتركة بين عدة أنواع مركبات تمنح اللعبة الواحدة طرقاً كثيرة للتخصص."
+},
+{
+"p": "steam",
+"r": 9,
+"name": "Stardew Valley",
+"nameAr": "Stardew Valley",
+"tags": [
+"模拟",
+"社交RP"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "Stardew Valley gameplay trailer",
+"desc": "ConcernedApe's farming simulator: crops, animals, mining, fishing, relationships and seasonal events in Pelican Town. A calm daily loop with many optional systems.",
+"descAr": "لعبة محاكاة الزراعة من ConcernedApe: محاصيل وحيوانات ومناجم وصيد وعلاقات اجتماعية وأحداث فصلية في Pelican Town. حلقة يومية هادئة مع أنظمة اختيارية كثيرة.",
+"idea": "Layer gentle side systems on a simple daily routine; players set their own goals for years.",
+"ideaAr": "أضف أنظمة جانبية خفيفة إلى روتين يومي بسيط؛ اللاعبون يضعون أهدافهم الخاصة لسنوات."
+},
+{
+"p": "steam",
+"r": 10,
+"name": "Call of Duty®: Modern Warfare® 4",
+"nameAr": "Call of Duty®: Modern Warfare® 4",
+"tags": [
+"射击",
+"竞技"
+],
+"src": "https://store.steampowered.com/charts/topselling/global",
+"yt": "Call of Duty Modern Warfare 4 campaign trailer",
+"desc": "Infinity Ward's 2026 military shooter. Campaign, 12 launch 6v6 maps, large Ground War spaces and DMZ extraction, with a modular map called Kill Block that reconfigures between rounds.",
+"descAr": "لعبة Infinity Ward العسكرية لعام 2026. حملة و12 خريطة 6 ضد 6 عند الإطلاق ومساحات Ground War الكبيرة ووضع DMZ للاستخراج، مع خريطة Kill Block المعيارية التي تعاد تهيئتها بين الجولات.",
+"idea": "Reconfiguring the arena each round resets map knowledge without building a new map.",
+"ideaAr": "إعادة تهيئة الساحة كل جولة تُعيد ضبط معرفة الخريطة دون بناء خريطة جديدة."
+},
+{
+"p": "roblox",
+"r": 1,
+"name": "Anime Pixel Legends",
+"nameAr": "Anime Pixel Legends",
+"tags": [
+"动作RPG",
+"竞技"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Anime Pixel Legends gameplay",
+"desc": "Tops the chart this week at about 897.6K concurrent. Summon anime-style pixel heroes (70+), awaken them into stronger forms, form a guild, fight raid bosses and earn rewards while offline. Launched in late November 2026.",
+"descAr": "يتصدر القائمة هذا الأسبوع بحوالي 897.6 ألف متزامن. استدعِ أبطالاً بكسلспособ أنمي (أكثر من 70)، أيقظهم بأشكال أقوى، كوّن نقابة، وقاتل زعماء الغارات، واحصل على مكافآت أثناء عدم الاتصال. أُطلقت أواخر نوفمبر 2026.",
+"idea": "Summon-collect-awaken plus guild raids is a proven mobile-style progression loop on Roblox.",
+"ideaAr": "الاستدعاء والجمع والإيقاظ مع غارات النقابة حلقة تطوير مجربة بنمط الهاتف على Roblox."
+},
+{
+"p": "roblox",
+"r": 2,
+"name": "Steal An Egg",
+"nameAr": "Steal An Egg",
+"tags": [
+"偷蛋大亨",
+"模拟"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Steal An Egg gameplay",
+"desc": "The most-played experience at about 641.4K concurrent. Steal an egg, bring it home, hatch pets that earn money, and spend it on treadmills and base upgrades.",
+"descAr": "التجربة الأكثر لعباً بحوالي 641.4 ألف متزامن. اسرق بيضة، أحضرها إلى قاعدتك، فقس حيوانات تدر المال، وأنفقه على أجهزة التمرين وتطوير القاعدة.",
+"idea": "Risk while carrying plus passive income: the thrill is the run home.",
+"ideaAr": "المخاطرة أثناء الحمل مع دخل سلبي: الإثارة في الرحلة إلى القاعدة."
+},
+{
+"p": "roblox",
+"r": 3,
+"name": "Adopt Me!",
+"nameAr": "Adopt Me!",
+"tags": [
+"社交RP",
+"捉宠"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Adopt Me gameplay",
+"desc": "About 336.9K concurrent this week. Adopt and raise pets, trade with other players and build a home.",
+"descAr": "حوالي 336.9 ألف متزامن هذا الأسبوع. تبنَّ وربّ الحيوانات الأليفة، وتاجر مع اللاعبين الآخرين، وابنِ منزلاً.",
+"idea": "Collecting and trading create a long-term social reason to return.",
+"ideaAr": "الجمع والمقايضة يخلقان سبباً اجتماعياً طويل الأمد للعودة."
+},
+{
+"p": "roblox",
+"r": 4,
+"name": "Blox Fruits",
+"nameAr": "Blox Fruits",
+"tags": [
+"动作RPG"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Blox Fruits gameplay",
+"desc": "About 298.9K concurrent. Train as a swordsman or fruit user and sail between seas to fight stronger enemies.",
+"descAr": "حوالي 298.9 ألف متزامن. تدرّب كسياف أو مستخدم فواكه وأبحر بين البحار لمقاتلة أعداء أقوى.",
+"idea": "A class-style choice combined with a map of progressive seas.",
+"ideaAr": "اختيار يشبه الفئات مع خريطة بحار تتدرج في الصعوبة."
+},
+{
+"p": "roblox",
+"r": 5,
+"name": "Brookhaven RP",
+"nameAr": "Brookhaven RP",
+"tags": [
+"社交RP"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Brookhaven RP gameplay",
+"desc": "About 235.1K concurrent. Free roleplay: buy a house, drive a car and act out stories with no win condition.",
+"descAr": "حوالي 235.1 ألف متزامن. تقمص أدوار حر: اشترِ منزلاً، قد سيارة، ومثّل قصصاً دون شرط فوز.",
+"idea": "An open-ended sandbox with UGC storytelling leaves room for players to write their own fun.",
+"ideaAr": "صندوق رمل مفتوح مع سرد من صنع اللاعبين يترك مجالاً لهم لصنع متعتهم."
+},
+{
+"p": "roblox",
+"r": 6,
+"name": "RIVALS",
+"nameAr": "RIVALS",
+"tags": [
+"射击",
+"竞技"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox RIVALS gameplay",
+"desc": "About 158.9K concurrent. Competitive shooter with first-to-five duels from 1v1 to 5v5.",
+"descAr": "حوالي 158.9 ألف متزامن. لعبة إطلاق نار تنافسية بمنازلات من 1 ضد 1 إلى 5 ضد 5، والفوز بأول خمسة انتصارات.",
+"idea": "Short rounds with a simple win condition keep queueing painless.",
+"ideaAr": "جولات قصيرة وشرط فوز بسيط يجعلان الانتظار سلساً."
+},
+{
+"p": "roblox",
+"r": 7,
+"name": "Snipe For Animals",
+"nameAr": "Snipe For Animals",
+"tags": [
+"偷蛋大亨",
+"模拟"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Snipe For Animals gameplay",
+"desc": "New at number seven, about 156.4K concurrent. Snipe animals from as far as you can, keep them in a pen to earn money, buy better guns and train Range on dummy stands. By Marde Studios, launched November 14, 2026.",
+"descAr": "جديدة في المركز السابع بحوالي 156.4 ألف متزامن. اصطد الحيوانات من أبعد مسافة، احبسها في حظيرة لتدر المال، اشترِ بنادق أفضل وتدرّب على المدى. من Marde Studios، أُطلقت في 14 نوفمبر 2026.",
+"idea": "Same collect-and-earn core as Throw Food For Animals, reskinned as sniping — a clear proof of the reskin meta.",
+"ideaAr": "نفس نواة الجمع والكسب في Throw Food For Animals بقالب قنص — دليل واضح على ظاهرة تغيير القالب."
+},
+{
+"p": "roblox",
+"r": 8,
+"name": "99 Nights in the Forest",
+"nameAr": "99 Nights in the Forest",
+"tags": [
+"恐怖生存"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox 99 Nights in the Forest gameplay",
+"desc": "About 131.9K concurrent. Build a camp with friends and last 99 nights while something watches from the dark.",
+"descAr": "حوالي 131.9 ألف متزامن. ابنِ مخيماً مع أصدقائك وعش 99 ليلة بينما شيء ما يراقبك من الظلام.",
+"idea": "A clear countdown goal gives co-op survival built-in structure.",
+"ideaAr": "هدف العد التنازلي الواضح يمنح البقاء التعاوني بنية جاهزة."
+},
+{
+"p": "roblox",
+"r": 9,
+"name": "Chop a Tree and Grow an Egg [🎄]",
+"nameAr": "Chop a Tree and Grow an Egg [🎄]",
+"tags": [
+"偷蛋大亨",
+"模拟"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Chop a Tree and Grow an Egg gameplay",
+"desc": "New at nine with about 97.6K concurrent. Chop fruit trees, run the fruit home before other players bonk it away, feed it to eggs, hatch pets and let them earn cash offline. A Christmas event adds chocolate trees and a limited shop.",
+"descAr": "جديدة في المركز التاسع بحوالي 97.6 ألف متزامن. اقطع أشجار الفاكهة، واركض بالفاكهة إلى قاعدتك قبل أن يسقطها لاعبون آخرون، وأطعم البيض، وافقس حيوانات أليفة تدر المال حتى دون اتصال. يضيف حدث عيد الميلاد أشجار شوكولاتة ومتجراً محدوداً.",
+"idea": "Take the carry-risk tycoon loop and reskin it as logging: the route home becomes the core moment.",
+"ideaAr": "انقل حلقة المخاطرة أثناء الحمل إلى قالب قطع الأشجار: الطريق إلى القاعدة يصبح اللحظة الأساسية."
+},
+{
+"p": "roblox",
+"r": 10,
+"name": "Fisch🎄[FISCHMAS]",
+"nameAr": "Fisch🎄[FISCHMAS]",
+"tags": [
+"模拟",
+"竞技"
+],
+"src": "https://www.roblox.com/charts",
+"yt": "Roblox Fisch gameplay",
+"desc": "New at ten with about 94.9K concurrent. Cast, reel with a timing bar, upgrade rods and baits, travel to islands and hidden biomes, and collect rare or mutated fish for cash. The Fischmas event adds seasonal rods.",
+"descAr": "جديدة في المركز العاشر بحوالي 94.9 ألف متزامن. اصطد باستخدام شريط توقيت، وطوّر الأعمدة والطُعم، وانتقل بين الجزر والمناطق المخفية، واجمع أسماكاً نادرة أو متحورة مقابل المال. يضيف حدث Fischmas أعمدة موسمية.",
+"idea": "A precise skill check plus a deep gear ladder turns a simple fishing theme into a long progression tail.",
+"ideaAr": "فحص مهارة دقيق مع سلم معدات عميق يحول قالب الصيد البسيط إلى ذيل تطوير طويل."
+},
+{
+"p": "gj",
+"r": 1,
+"name": "Thank You Bus Driver",
+"nameAr": "Thank You Bus Driver",
+"tags": [
+"模拟"
+],
+"src": "https://gamejolt.com/games/thank-you-bus-driver/1105155",
+"yt": "Thank You Bus Driver Double Fine gameplay",
+"desc": "Double Fine's chaotic bus-driving game ($4.99). The depot's rules change every day, rulebreaking passengers can be thrown off, and reaching the next stop may mean a shortcut through a cornfield.",
+"descAr": "لعبة Double Fine الفوضوية لقيادة الحافلة (4.99$). قواعد المستودع تتغير يومياً، ويمكن رمي الركاب المخالفين، والوصول للمحطة التالية قد يعني اختصاراً عبر حقل ذرة.",
+"idea": "Daily-changing rules make a simple driving loop feel new every shift.",
+"ideaAr": "القواعد المتغيرة يومياً تجعل حلقة القيادة البسيطة جديدة كل وردية."
+},
+{
+"p": "gj",
+"r": 2,
+"name": "Super Yooka-Laylee Kart",
+"nameAr": "Super Yooka-Laylee Kart",
+"tags": [
+"竞技"
+],
+"src": "https://gamejolt.com/games/Super-Yooka-Laylee-Kart/1101471",
+"yt": "Super Yooka-Laylee Kart gameplay",
+"desc": "Playtonic's kart racer in wishlist and playtest stage. Getting hit builds a Rage meter; unleashing it triggers revenge abilities that can flip a race.",
+"descAr": "لعبة سباق الكارت من Playtonic في مرحلة التمنيات والاختبار. التعرض للضرب يبني مقياس الغضب، وإطلاقه يفعّل قدرات انتقام قد تقلب السباق.",
+"idea": "Comeback mechanics turn frustration into a payoff.",
+"ideaAr": "آليات العودة تحول الإحباط إلى مكافأة."
+},
+{
+"p": "gj",
+"r": 3,
+"name": "Floor Plan: Slap Out Of It!",
+"nameAr": "Floor Plan: Slap Out Of It!",
+"tags": [
+"解谜"
+],
+"src": "https://gamejolt.com/games/floorplanslapoutofit/1094592",
+"yt": "Floor Plan Slap Out Of It gameplay",
+"desc": "A slap-and-solve adventure combining slapstick humour with puzzles in a sandbox of secrets. The VR Floor Plan series reimagined for PC.",
+"descAr": "مغامرة «اصفع وحل» تجمع الكوميديا والأحاجيز في صندوق رمل مليء بالأسرار. سلسلة Floor Plan للواقع الافتراضي مُعاد تخيلها على الكمبيوتر.",
+"idea": "Comedy and physical interaction can carry puzzle design.",
+"ideaAr": "الكوميديا والتفاعل الفيزيائي يمكنهما حمل تصميم الأحاجيز."
+},
+{
+"p": "gj",
+"r": 4,
+"name": "StormStriker",
+"nameAr": "StormStriker",
+"tags": [
+"射击",
+"竞技"
+],
+"src": "https://gamejolt.com/games/StormStrikerGG/1094300",
+"yt": "StormStriker game play trailer",
+"desc": "A free-to-play 5v5 third-person hero shooter with colourful characters and an emphasis on teamplay.",
+"descAr": "لعبة إطلاق نار مجانية 5 ضد 5 من المنظور الثالث بشخصيات ملونة وتأكيد على العمل الجماعي.",
+"idea": "Hero choice plus 5v5 teamplay is a familiar format; distinct characters set it apart.",
+"ideaAr": "اختيار الأبطال مع لعب جماعي 5 ضد 5 قالب مألوف؛ الشخصيات المميزة هي ما يميزه."
+},
+{
+"p": "gj",
+"r": 5,
+"name": "Optimum Link",
+"nameAr": "Optimum Link",
+"tags": [
+"模拟"
+],
+"src": "https://gamejolt.com/games/optimumlink/203896",
+"yt": "Optimum Link game",
+"desc": "A sandbox of surrealism by Protoria Studios: explore random open levels, spawn objects and create chaos with telekinesis, laser guns and spray paint.",
+"descAr": "صندوق رمل سريالي من Protoria Studios: استكشف مستويات عشوائية مفتوحة، أنشئ أشياء، واصنع فوضى بالتحريك الذهني ومسدسات الليزر والطلاء.",
+"idea": "Physical tools plus random levels make for emergent play.",
+"ideaAr": "الأدوات الفيزيائية مع المستويات العشوائية تخلق لعباً ناشئاً."
+},
+{
+"p": "gj",
+"r": 7,
+"name": "SuperWEIRD: Idle Automation",
+"nameAr": "SuperWEIRD: Idle Automation",
+"tags": [
+"自动化",
+"模拟"
+],
+"src": "https://gamejolt.com/games/SuperWEIRD/1019550",
+"yt": "SuperWEIRD Idle Automation gameplay",
+"desc": "A short alpha of a larger game: automate an army of lemming-like bots to clean the world of Goofy Goo, build bases, fight monsters and collect treasure, with two-player local co-op.",
+"descAr": "نسخة تجريبية قصيرة من لعبة أكبر: أتْمِت جيشاً من الروبوتات لتنظيف العالم من Goofy Goo، وابنِ قواعد، وقاتل الوحوش واجمع الكنوز، مع تعاون محلي للاعبين.",
+"idea": "Idle production chains with a light threat layer.",
+"ideaAr": "سلاسل إنتاج خاملة مع طبقة تهديد خفيفة."
+},
+{
+"p": "gj",
+"r": 8,
+"name": "SKYFEAR",
+"nameAr": "SKYFEAR",
+"tags": [
+"射击",
+"竞技"
+],
+"src": "https://gamejolt.com/games/Skyfear/1061300",
+"yt": "SKYFEAR game",
+"desc": "A prehistoric dragon aerial arena shooter by Protoria Studios. Breathe fire, fire bolts, dodge and roll, with offline play earning the same progression as multiplayer.",
+"descAr": "لعبة إطلاق نار جوية بتنانين ما قبل التاريخ من Protoria Studios. انفخ النار وأطلق المقذوفات وتفادَّ، مع تطور متساوٍ في اللعب دون اتصال.",
+"idea": "Offline progression parity lowers the barrier for players with slow connections.",
+"ideaAr": "مساواة التطور دون اتصال تخفض الحاجز أمام اللاعبين ذوي الاتصال البطيء."
+},
+{
+"p": "gj",
+"r": 9,
+"name": "XANNIBAN",
+"nameAr": "XANNIBAN",
+"tags": [
+"射击",
+"恐怖生存"
+],
+"src": "https://gamejolt.com/games/xanniban/745016",
+"yt": "XANNIBAN game gameplay",
+"desc": "A first-person action-horror shooter mixing planning and reflexes. Lure, counter and trap adaptive machines in a rogue corporation's facility using tools such as a flare gun and caliper.",
+"descAr": "لعبة إطلاق نار رعب من المنظور الأول تجمع التخطيط وردود الفعل. أغوِ الآلات المتكيفة واصدها واحبسها في منشأة شركة مارقة باستخدام أدوات مثل مسدس الإشارة.",
+"idea": "Trap-and-contain enemies encourage planning over pure aim.",
+"ideaAr": "اصطياد الأعداء واحتواؤهم يشجع التخطيط على حساب الدقة وحدها."
+},
+{
+"p": "gj",
+"r": 10,
+"name": "Hamachi the Psychotic Killer",
+"nameAr": "Hamachi the Psychotic Killer",
+"tags": [
+"动作RPG"
+],
+"src": "https://gamejolt.com/games/hamachithepsychotickiller/334593",
+"yt": "Hamachi game",
+"desc": "A pixel platformer where you play the villain: a piece of tofu possessed by a demon queen. Kill, spare or ignore civilians across three routes and different endings.",
+"descAr": "لعبة منصات بكسلية تلعب فيها الشرير: قطعة توفو تسكنها ملكة شياطين. اقتل المدنيين أو اتركهم أو تجاهلهم عبر ثلاثة مسارات ونهايات مختلفة.",
+"idea": "Moral-choice routes give a small platformer replay value.",
+"ideaAr": "مسارات الخيار الأخلاقي تمنح لعبة منصات صغيرة قيمة إعادة اللعب."
+}
 ];
-const RB=[[1, "Steal An Egg", "سرقة البيضة", 585.2], [2, "Adopt Me!", "تبنّني!", 520.3], [3, "Anime Pixel Legends", "أساطير البكسل", 364.5], [4, "Blox Fruits", "فواكه بلوكس", 307.7], [5, "Brookhaven RP", "تقمص بروكهافن", 210.1], [6, "Pet Simulator 99", "محاكي الحيوانات 99", 178.4], [7, "Snipe For Animals", "قنص الحيوانات", 163.7], [8, "99 Nights in the Forest", "99 ليلة في الغابة", 113.9], [9, "Anime Crusaders X", "الصليبيون X", 93.7], [10, "RIVALS", "المنافسون", 83.9]];
+const RB=[[1, "Anime Pixel Legends", "أساطير البكسل", 897.6], [2, "Steal An Egg", "سرقة البيضة", 641.4], [3, "Adopt Me!", "تبنّني!", 336.9], [4, "Blox Fruits", "فواكه بلوكس", 298.9], [5, "Brookhaven 🏡RP", "تقمص بروكهافن", 235.1], [6, "[🏆] RIVALS", "المنافسون", 158.9], [7, "Snipe For Animals", "قنص الحيوانات", 156.4], [8, "99 Nights in the Forest", "99 ليلة في الغابة", 131.9], [9, "Chop a Tree and Grow an Egg [🎄]", "قطع الشجرة وتنمية البيضة", 97.6], [10, "Fisch🎄[FISCHMAS]", "فيش", 94.9]];
 const TAG={"射击": ["Shooter", "إطلاق نار"], "竞技": ["Competitive", "تنافسي"], "合作": ["Co-op", "تعاوني"], "沙盒": ["Sandbox", "صندوق رمل"], "策略": ["Strategy", "استراتيجية"], "开放世界": ["Open World", "عالم مفتوح"], "动作RPG": ["Action RPG", "تقمص أدوار حركي"], "社交RP": ["Social / RP", "اجتماعي / تقمص"], "捉宠": ["Pet Care", "رعاية حيوانات"], "偷蛋大亨": ["Steal & Tycoon", "سرقة وإدارة"], "模拟": ["Simulation", "محاكاة"], "恐怖生存": ["Survival Horror", "رعب البقاء"], "自动化": ["Automation", "أتمتة"], "解谜": ["Puzzle", "أحجية"]};
-const UI={"en": {"kicker": "CREATOR GAME RADAR · DEC 8, 2026", "h1a": "Creator ", "h1em": "Game Radar", "h1b": " · What's topping the charts", "sub": "The current top games on <b>Steam Top Sellers</b>, <b>Roblox Top Playing Now</b> and <b>GameJolt Hot</b>, each with a plain-language gameplay breakdown, a design idea worth borrowing, and a video preview. Use it to find fresh gameplay ideas for your next map or experience.", "sourcesLabel": "Sources", "gamesLabel": "Games", "tagsLabel": "Gameplay tags", "trendTitle": "Cross-platform gameplay trends", "trendSub": "Patterns that show up across the three charts. Facts come from game pages and press coverage; takeaways are our reading. Switch language with the button above.", "trends": [["Strongest pattern", "One IP, two chart slots: Warhammer 40K", "Darktide tops Steam and its Sisters Novitiate class expansion sits at eight at the same time. Class-based co-op with clear roles makes a crowded horde readable, and a single new class gives players a reason to return."], ["Reskin meta", "The collect-and-earn loop keeps changing costume", "On Roblox, Snipe For Animals (new at seven) runs the same pen-and-income loop as Throw Food For Animals, just with a sniper rifle. The mechanic is stable; the theme is the variable."], ["New breakout", "Anime summon-and-awaken hits the top ten", "Anime Pixel Legends (new at three) and Anime Crusaders X (new at nine) both use summon, collect and upgrade systems. Pixel and tower-defense skins are carrying familiar progression loops to new audiences."], ["Sandbox pressure", "A 7-day wipe compresses the whole game", "ROB RUN puts up to 5,000 players in one crime sandbox and resets progress every seven days. The short cycle turns slow accumulation into a weekly sprint and drove a peak of roughly 540,000 concurrent players."], ["Co-op fear", "Horror and roleplay still anchor Roblox", "99 Nights in the Forest holds a top-ten spot with a clear countdown goal, while Brookhaven RP and Adopt Me! stay high on open-ended social play."]], "chartTitle": "Roblox: most-played experiences right now", "chartNote": "Concurrent players, from the official Roblox Top Playing Now chart captured December 8, 2026.", "concurrent": "concurrent", "players": "players", "plat": "Platform", "gameplay": "Gameplay", "all": "All", "countSuffix": " games", "countSuffix1": " game", "headSteam": "Top Sellers (Global) · Top 10", "headRoblox": "Top Playing Now · Top 10", "headGj": "Hot · Top 10", "newLabel": "NEW", "idea": "Idea:", "noVideo": "No verified video available", "openYT": "Open on YouTube ↗", "searchYT": "Search YouTube ↗", "gamePage": "Game page", "sourceChart": "Source chart", "watchVideo": "Watch video", "searchVideo": "Search video", "footer1": "Data: Steam Top Sellers (Global), Roblox Top Playing Now and GameJolt Hot were captured on December 8, 2026 from each platform's public chart. Charts change daily.", "footer2": "Content: Descriptions are summarised from official game pages and press coverage. Game titles stay in their official English form so they can be searched on each platform. \"Idea\" lines are our own interpretation, not official statements. Videos are official trailers or community gameplay on YouTube and may be region-restricted. This is an unofficial inspiration tool, not an official ranking."}, "ar": {"kicker": "رادار ألعاب المبدعين · 8 ديسمبر 2026", "h1a": "رادار ألعاب ", "h1em": "المبدعين", "h1b": " · ما الذي يتصدر القوائم", "sub": "أبرز الألعاب حالياً على <b>قائمة Steam الأكثر مبيعاً</b> و<b>Roblox الأكثر لعباً الآن</b> و<b>GameJolt الأكثر حرارة</b>، مع شرح مبسط لأسلوب اللعبة، وفكرة تصميم تستحق الاستلهام، ومعاينة فيديو. استخدمها لاكتشاف أفكار جديدة لخريطتك أو تجربتك القادمة.", "sourcesLabel": "المصادر", "gamesLabel": "الألعاب", "tagsLabel": "أنماط اللعب", "trendTitle": "اتجاهات أسلوب اللعب عبر المنصات", "trendSub": "أنماط تظهر عبر القوائم الثلاث. الحقائق من صفحات الألعاب والتغطية الصحفية، والخلاصات قراءة من جانبنا. بدّل اللغة بالزر أعلاه.", "trends": [["النمط الأقوى", "علامة تجارية واحدة، مركزان في القائمة", "تتصدر Darktide قائمة Steam بينما تحتل توسعة فئة Sisters Novitiate المركز الثامن في الوقت نفسه. التعاون القائم على فئات بأدوار واضحة يجعل ساحة الموجات المزدحمة مفهومة، وفئة جديدة واحدة تمنح اللاعبين سبباً للعودة."], ["ظاهرة تغيير القالب", "حلقة الجمع والكسب تواصل تغيير المظهر", "على Roblox، تعمل Snipe For Animals (جديدة في المركز السابع) بنفس حلقة الحظيرة والدخل الموجودة في Throw Food For Animals، لكن ببندقية قنص. الآلية ثابتة والقالب هو المتغير."], ["انطلاقة جديدة", "استدعاء الأنمي والترقية يصلان العشرة الأوائل", "كل من Anime Pixel Legends (جديدة في الثالث) وAnime Crusaders X (جديدة في التاسع) يستخدمان أنظمة الاستدعاء والجمع والترقية. قوالب البكسل والدفاع عن الأبراج تحمل حلقات تطوير مألوفة لجمهور جديد."], ["ضغط صندوق الرمل", "إعادة ضبط كل 7 أيام تضغط اللعبة بأكملها", "تضع ROB RUN حتى 5000 لاعب في صندوق رمل للجريمة وتعيد ضبط التقدم كل سبعة أيام. الدورة القصيرة تحول التراكم البطيء إلى سباق أسبوعي ودفع الذروة إلى حوالي 540 ألف لاعب متزامن."], ["رعب تعاوني", "الرعب والتقمص يرسّخان Roblox", "تحافظ 99 Nights in the Forest على مركز في العشرة الأوائل بهدف عد تنازلي واضح، بينما يبقى Brookhaven RP وAdopt Me! مرتفعين بفضل اللعب الاجتماعي المفتوح."]], "chartTitle": "Roblox: الأكثر لعباً الآن", "chartNote": "عدد اللاعبين المتزامنين، من القائمة الرسمية Roblox Top Playing Now بتاريخ 8 ديسمبر 2026.", "concurrent": "متزامن", "players": "لاعب", "plat": "المنصة", "gameplay": "أسلوب اللعب", "all": "الكل", "countSuffix": " لعبة", "countSuffix1": " لعبة", "headSteam": "الأكثر مبيعاً (عالمياً) · أفضل 10", "headRoblox": "الأكثر لعباً الآن · أفضل 10", "headGj": "الأكثر حرارة · أفضل 10", "newLabel": "جديد", "idea": "فكرة:", "noVideo": "لا يوجد فيديو مُوثّق متاح", "openYT": "افتح على YouTube ↗", "searchYT": "ابحث على YouTube ↗", "gamePage": "صفحة اللعبة", "sourceChart": "القائمة المصدر", "watchVideo": "شاهد الفيديو", "searchVideo": "ابحث عن فيديو", "footer1": "البيانات: قوائم Steam الأكثر مبيعاً (عالمياً) وRoblox الأكثر لعباً الآن وGameJolt الأكثر حرارة جُمعت في 8 ديسمبر 2026 من القوائم العامة لكل منصة. تتغير القوائم يومياً.", "footer2": "المحتوى: الشروحات ملخّصة من صفحات الألعاب الرسمية والتغطية الصحفية. تُترك أسماء الألعاب بصيغتها الإنجليزية الرسمية لتتمكن من البحث عنها على كل منصة. سطور «الفكرة» قراءة من جانبنا وليست تصريحات رسمية. الفيديوهات عروض رسمية أو لعب من المجتمع على YouTube وقد تكون مقيدة جغرافياً. هذه أداة إلهام غير رسمية، وليست تصنيفاً رسمياً."}};
+const UI={"en": {"kicker": "CREATOR GAME RADAR · DEC 18, 2026", "h1a": "Creator ", "h1em": "Game Radar", "h1b": " · What's topping the charts", "sub": "The current top games on <b>Steam Top Sellers</b>, <b>Roblox Top Playing Now</b> and <b>GameJolt Hot</b>, each with a plain-language gameplay breakdown, a design idea worth borrowing, and a video preview. Use it to find fresh gameplay ideas for your next map or experience.", "sourcesLabel": "Sources", "gamesLabel": "Games", "tagsLabel": "Gameplay tags", "trendTitle": "Cross-platform gameplay trends", "trendSub": "Patterns that show up across the three charts. Facts come from game pages and press coverage; takeaways are our reading. Switch language with the button above.", "trends": [["Steam reset", "Nine of ten Steam slots changed this week", "Only Counter-Strike 2 carried over from the previous chart. ELDEN RING, Path of Exile 2, AION 2, Baldur’s Gate 3, War Thunder, Stardew Valley and Modern Warfare 4 all entered the top ten — established IP and long-tail single-player games are back in force."], ["Roblox carry-risk meta", "The same core keeps finding new skins", "Steal An Egg sits at two, Snipe For Animals at seven and new entry Chop a Tree and Grow an Egg at nine. Carry the loot home, let it earn offline, then upgrade; the theme changes, the loop does not."], ["Anime at the top", "Anime Pixel Legends reaches number one", "About 897.6K concurrent players, up from third place last week. Summon, collect, awaken and guild raids are the same mobile-style progression loop that keeps topping Roblox."], ["Movement as content", "AION 2 makes flight a headline feature", "Free flight, underwater exploration and aerial combat push a 36x-larger world beyond simple travel. For map designers, movement itself can be the skill test."], ["Arena that reshuffles", "Modern Warfare 4 rebuilds Kill Block each round", "The modular map creates more than 500 configurations, resetting sightlines and routes without a new map asset. A strong idea for repeatable custom arenas."]], "chartTitle": "Roblox: most-played experiences right now", "chartNote": "Concurrent players, from the official Roblox Top Playing Now chart captured December 18, 2026.", "concurrent": "concurrent", "players": "players", "plat": "Platform", "gameplay": "Gameplay", "all": "All", "countSuffix": " games", "countSuffix1": " game", "headSteam": "Top Sellers (Global) · Top 10", "headRoblox": "Top Playing Now · Top 10", "headGj": "Hot · Top 10", "newLabel": "NEW", "idea": "Idea:", "noVideo": "No verified video available", "openYT": "Open on YouTube ↗", "searchYT": "Search YouTube ↗", "gamePage": "Game page", "sourceChart": "Source chart", "watchVideo": "Watch video", "searchVideo": "Search video", "footer1": "Data: Steam Top Sellers (Global), Roblox Top Playing Now and GameJolt Hot were captured on December 18, 2026 from each platform's public chart. Charts change daily.", "footer2": "Content: Descriptions are summarised from official game pages and press coverage. Game titles stay in their official English form so they can be searched on each platform. \"Idea\" lines are our own interpretation, not official statements. Videos are official trailers or community gameplay on YouTube and may be region-restricted. This is an unofficial inspiration tool, not an official ranking."}, "ar": {"kicker": "رادار ألعاب المبدعين · 18 ديسمبر 2026", "h1a": "رادار ألعاب ", "h1em": "المبدعين", "h1b": " · ما الذي يتصدر القوائم", "sub": "أبرز الألعاب حالياً على <b>قائمة Steam الأكثر مبيعاً</b> و<b>Roblox الأكثر لعباً الآن</b> و<b>GameJolt الأكثر حرارة</b>، مع شرح مبسط لأسلوب اللعبة، وفكرة تصميم تستحق الاستلهام، ومعاينة فيديو. استخدمها لاكتشاف أفكار جديدة لخريطتك أو تجربتك القادمة.", "sourcesLabel": "المصادر", "gamesLabel": "الألعاب", "tagsLabel": "أنماط اللعب", "trendTitle": "اتجاهات أسلوب اللعب عبر المنصات", "trendSub": "أنماط تظهر عبر القوائم الثلاث. الحقائق من صفحات الألعاب والتغطية الصحفية، والخلاصات قراءة من جانبنا. بدّل اللغة بالزر أعلاه.", "trends": [["إعادة ترتيب Steam", "تغيّرت تسعة من أصل عشرة مراكز هذا الأسبوع", "لم يبقَ من القائمة السابقة سوى Counter-Strike 2. دخلت ELDEN RING وPath of Exile 2 وAION 2 وBaldur’s Gate 3 وWar Thunder وStardew Valley وModern Warfare 4 العشرة الأوائل — علامات تجارية راسخة وألعاب فردية طويلة الأمد تعود بقوة."], ["مخاطرة الحمل في Roblox", "النواة نفسها تجد قوالب جديدة", "Steal An Egg في المركز الثاني، وSnipe For Animals في السابع، والجديدة Chop a Tree and Grow an Egg في التاسع. احمل الغنيمة إلى القاعدة، واتركها تدر المال دون اتصال، ثم طوّرها؛ القالب يتغير والحلقة لا تتغير."], ["الأنمي في الصدارة", "Anime Pixel Legends تتصدر القائمة", "حوالي 897.6 ألف لاعب متزامن، بعد أن كانت ثالثة الأسبوع الماضي. الاستدعاء والجمع والإيقاظ وغارات النقابة هي نفسها حلقة التطور بنمط الهاتف التي تواصل تصدر Roblox."], ["الحركة كمحتوى", "AION 2 تجعل الطيران عنواناً رئيسياً", "الطيران الحر واستكشاف ما تحت الماء والقتال الجوي يدفعون عالماً أكبر 36 مرة إلى ما بعد مجرد التنقل. لمصممي الخرائط، الحركة نفسها يمكن أن تكون اختبار مهارة."], ["ساحة تعاد تهيئتها", "Modern Warfare 4 تعيد بناء Kill Block كل جولة", "الخريطة المعيارية تخلق أكثر من 500 تهيئة، وتعيد ضبط خطوط الرؤية والمسارات دون أصل خريطة جديد. فكرة قوية لساحات مخصصة قابلة لإعادة اللعب."]], "chartTitle": "Roblox: الأكثر لعباً الآن", "chartNote": "عدد اللاعبين المتزامنين، من القائمة الرسمية Roblox Top Playing Now بتاريخ 18 ديسمبر 2026.", "concurrent": "متزامن", "players": "لاعب", "plat": "المنصة", "gameplay": "أسلوب اللعب", "all": "الكل", "countSuffix": " لعبة", "countSuffix1": " لعبة", "headSteam": "الأكثر مبيعاً (عالمياً) · أفضل 10", "headRoblox": "الأكثر لعباً الآن · أفضل 10", "headGj": "الأكثر حرارة · أفضل 10", "newLabel": "جديد", "idea": "فكرة:", "noVideo": "لا يوجد فيديو مُوثّق متاح", "openYT": "افتح على YouTube ↗", "searchYT": "ابحث على YouTube ↗", "gamePage": "صفحة اللعبة", "sourceChart": "القائمة المصدر", "watchVideo": "شاهد الفيديو", "searchVideo": "ابحث عن فيديو", "footer1": "البيانات: قوائم Steam الأكثر مبيعاً (عالمياً) وRoblox الأكثر لعباً الآن وGameJolt الأكثر حرارة جُمعت في 18 ديسمبر 2026 من القوائم العامة لكل منصة. تتغير القوائم يومياً.", "footer2": "المحتوى: الشروحات ملخّصة من صفحات الألعاب الرسمية والتغطية الصحفية. تُترك أسماء الألعاب بصيغتها الإنجليزية الرسمية لتتمكن من البحث عنها على كل منصة. سطور «الفكرة» قراءة من جانبنا وليست تصريحات رسمية. الفيديوهات عروض رسمية أو لعب من المجتمع على YouTube وقد تكون مقيدة جغرافياً. هذه أداة إلهام غير رسمية، وليست تصنيفاً رسمياً."}};
 const PLAT={"steam": {"name": "Steam", "color": "#1b9bf0"}, "roblox": {"name": "Roblox", "color": "#22a65b"}, "gj": {"name": "GameJolt", "color": "#ff5a5f"}};
 const HEADMAP={"steam": "headSteam", "roblox": "headRoblox", "gj": "headGj"};
 const ORDER=["steam", "roblox", "gj"];
-const NEW=new Set(["steam1", "steam3", "steam6", "steam7", "steam8", "steam9", "steam10", "rb3", "rb6", "rb7", "rb9"]);
+const NEW=new Set(["rb1", "rb10", "rb2", "rb3", "rb6", "rb9", "steam1", "steam10", "steam2", "steam3", "steam4", "steam5", "steam6", "steam7", "steam8", "steam9"]);
 let LANG = localStorage.getItem("cgr-lang") || "en";
 let state = {platform:"all", tag:"all"};
 const esc = s => String(s).replace(/[&<>"]/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
